@@ -222,7 +222,7 @@ the link:#Frontend-UserDocumentation-DataExp[Data Exploration].
 By clicking the buttons "Show Group" and "Hide Group" you can select
 which sublements of a group will be removed or added for the
 link:#Frontend-UserDocumentation-DataExp[Data
-Exploration]https://wiki.dlr.de/confluence/pages/viewpage.action?pageId=37500399#Visualization-UserDocumentation-DataExploration[].
+Exploration].
 
 [[Frontend-UserDocumentation-Interactions]]
 Interactions
@@ -235,7 +235,7 @@ Mouse over an item
 If you move the mouse pointer over an active item, this node and all its
 related nodes will be highlighted in the
 link:#Frontend-UserDocumentation-DataExp[Data Exploration]. In the
-http://wiki.dlr.de#Results[Results] list, all the documents with this
+link:#Frontend-UserDocumentation-Results[Results] list, all the documents with this
 attribute will be highlighted.
 
 An Information message is shown with the properties of this element.
@@ -368,7 +368,7 @@ Text highlighting
 ^^^^^^^^^^^^^^^^^
 
 If a
-https://wiki.dlr.de/confluence/pages/editpage.action?pageId=37500399#Visualization-UserDocumentation-Full-Textsearch[Full-Text
+link:Frontend---User-Documentation#Visualization-UserDocumentation-Full-Textsearch[Full-Text
 search] is activated, these strings in all the titles and descriptions
 are highlighted.
 
