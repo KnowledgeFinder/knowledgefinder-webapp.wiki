@@ -3,7 +3,7 @@
 :tocplacement!:
 Before starting, please make sure you already set up the general
 KnowledgeFinder requirements:
-link:KnowledgeFinder-II---Prerequisites[KnowledgeFinder II- Prerequisites]
+https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Prerequisites[KnowledgeFinder II- Prerequisites]
 
 Also this portlet requires a instance of
 link:KnowledgeFinder-II---Liferay-Webservice[KnowledgeFinderII - Liferay Webservice] running on the same machine.
@@ -31,8 +31,7 @@ manager
 Install Node.js project dependencies:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-invoke the command `npm install` on the file `package.json`, located in
-the root of `de.dlr.knowledgefinderII.webapp.frontend`
+invoke the command `npm install` on the file `package.json`, located in *KnowledgeFinderWebservice/frontend*
 
 package.json contains all necessary modules needed in this project and
 the above command will install all the listed modules.
@@ -46,17 +45,13 @@ Deploy project
 ^^^^^^^^^^^^^^
 
 [[Frontend-Getstarted-Checkoutparent-parentprojectifnotalreadydone]]
-Checkout  parent-parent project (if not already done)
-+++++++++++++++++++++++++++++++++++++++++++++++++++++
+==== Checkout  parent project (if not already done)
+
 
 
 
 1.  If not already done clone the repository at
-https://gitlab-ee.sc.dlr.de/KnowledgeFinder/KnowledgeFinder.git
-
-
-
-Icon
+https://github.com/KnowledgeFinder/KnowledgeFinderWebservice[https://github.com/KnowledgeFinder/KnowledgeFinderWebservice]
 
 To build the project another settings configuration project is needed.
 For a list see
@@ -66,7 +61,6 @@ Instances]
 On this site the already included example configuration is used to
 describe the configuration
 
-Icon
 
 There are several themes to choose from:
 
@@ -79,17 +73,17 @@ There are several themes to choose from:
 Build project
 +++++++++++++
 
-Make sure the the modul de.dlr.knowledgefinderII.webapp.frontend is
+Make sure the the modul frontend is
 used:
 
-*de.dlr.knowledgefinderII.webapp/pom.xml*
+*KnowledgeFinderWebservice/pom.xml*
 
 [source,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 ...
 <modules>
     ...
-    <module>../de.dlr.knowledgefinderII.webapp.frontend</module>
+    <module>frontend</module>
 </modules>
 ...
 ----
@@ -123,22 +117,8 @@ see link:Liferay-Webservice---Get-Started#LiferayWebservice-GetStarted-autodepl
 Webservice - Get Started] to build frontend portlet together with the
 webservice
 
-To build theme: replace flavor with the name of the theme i.e. dlr
+To build theme see at the Theme site.
 
-* Command line:
-+
-[source,theme:,Default;,brush:,powershell;,gutter:,false]
-----
-cd ./de.dlr.knowledgefinderII.webapp.theme.<flavor>/
-mvn liferay:deploy
-----
-+
-If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
-g. to `-Xmx512m`.
-* Eclipse: 
-** Add new Maven Run Configuration with base directory
-`${workspace_loc:/de.dlr.knowledgefinderII.webapp.theme.<flavor>}`, goal
-`liferay:deploy`` `to build the webservice project.
 
 [[Frontend-Getstarted-ConfigureWebservice]]
 Configure Webservice
@@ -149,7 +129,7 @@ link:KnowledgeFinder-II---Liferay-Webservice[KnowledgeFinder
 II - Liferay Webservice] running on the same machine or the server have
 to set headers needed for __Cross-origin resource sharing__. 
 
-Icon
+
 
 http://www.w3.org/TR/XMLHttpRequest/ https://www.w3.org/TR/cors/
 
@@ -157,7 +137,7 @@ http://www.w3.org/TR/XMLHttpRequest/ https://www.w3.org/TR/cors/
 
 *src/main/resources/server.properties*
 
-*de.dlr.knowledgefinderII.frontend.portal/src/main/resources/server.properties*
+*frontend.config.example/src/main/resources/server.properties*
 
 [source,theme:,Default;,brush:,bash;,gutter:,false]
 ----
@@ -168,8 +148,7 @@ urlNodes=get-nodes/
 ----
 
 [[Frontend-Getstarted-InstallPortletsandTheme]]
-*Install Portlets and Theme +
-*
+*Install Portlets and Theme*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1.  start Liferay Server (see
