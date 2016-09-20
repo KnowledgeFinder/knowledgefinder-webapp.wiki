@@ -1,3 +1,7 @@
+____
+.*Info*
+The complete documentation can be found in the core project: https://github.com/DLR-SC/KnowledgeFinderCore/wiki[KnowledgeFinderCore]
+____
 == Available Pages
 
 * link:KnowledgeFinder-II---Liferay-Webservice[KnowledgeFinderII - Liferay Webservice]
