@@ -4,12 +4,10 @@
 
 Before starting, please make sure you already set up the general
 KnowledgeFinder requirements:
-link:KnowledgeFinder-II---Prerequisites[KnowledgeFinder II
-- Prerequisites]
+https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Prerequisites[KnowledgeFinder II - Prerequisites]
 
 Also this webservice requires an instance of Apache Solr running with
-link:KnowledgeFinder-II---Dataimport[KnowledgeFinder II -
-Dataimport].
+https://github.com/KnowledgeFinder/KnowledgeFinderDataimport[KnowledgeFinder II - Dataimport].
 
 toc::[]
 
@@ -46,17 +44,13 @@ Deploy project
 Checkout
 ++++++++
 
-If not already done clone the repository at
-https://gitlab-ee.sc.dlr.de/KnowledgeFinder/KnowledgeFinder.git
+Clone the repository at
+https://github.com/KnowledgeFinder/KnowledgeFinderWebservice
 
- +
- +
-
-Icon
 
 To build the project another settings configuration project is needed.
 You can find a list of them at
-link:KnowledgeFinder-II---Instances[KnowledgeFinder II -
+https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Instances[KnowledgeFinder II -
 Instances]. There are also additional information to configure these
 projects.
 
@@ -71,14 +65,15 @@ comment the usage of the modul de.dlr.knowledgefinderII.webapp.frontend
 (only if you want to run the webservice without the
 frontend/visualization):
 
-*de.dlr.knowledgefinderII.webapp/pom.xml*
+*frontend* and *<module>${knowledgefinderII.path.prefix}/frontend.config.${knowledgefinderII.instance.name}</module>*
 
 [source,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 ...
 <modules>
     ...
-    <!--module>../de.dlr.knowledgefinderII.webapp.frontend</module-->
+    <!--<module>frontend</module>
+    <module>${knowledgefinderII.path.prefix}/frontend.config.${knowledgefinderII.instance.name}</module>-->
 </modules>
 ...
 ----
@@ -86,7 +81,7 @@ frontend/visualization):
 and set lifray directory i.e. `/opt/liferay-portal-6.2-ga2/ `These is
 the path to your local liferay installation.
 
-*de.dlr.knowledgefinderII/pom.xml*
+*KnowledgeFinderCore/pom.xml*
 
 [source,theme:,Default;,brush:,xml;,gutter:,false]
 ----
@@ -102,7 +97,7 @@ the path to your local liferay installation.
 +
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
-cd ./de.dlr.knowledgefinderII.webapp/
+cd ./KnowledgeFinderWebservice/
 mvn clean install
 ----
 +
@@ -110,7 +105,7 @@ If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
 g. to `-Xmx512m`.
 * Eclipse: 
 ** Add new Maven Run Configuration with base directory
-`${workspace_loc:/de.dlr.knowledgefindeII.webapp}`, goal
+`${workspace_loc:/KnowledgeFinderWebservice}`, goal
 `clean install`` `to build the webservice project.
 
 [[LiferayWebservice-GetStarted-Addautodeployautodeploy]]
@@ -123,7 +118,7 @@ run the maven-liferay plugin
 +
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
-cd ./de.dlr.knowledgefinderII.webapp/
+cd ./KnowledgeFinderWebservice/
 mvn liferay:deploy
 ----
 +
@@ -131,7 +126,7 @@ If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
 g. to `-Xmx512m`.
 * Eclipse: 
 ** Add new Maven Run Configuration with base directory
-`${workspace_loc:/de.dlr.knowledgefinderII.webapp}`, goal
+`${workspace_loc:/KnowledgeFinderWebservice}`, goal
 `liferay:deploy`` `to build the webservice project.
 
 [[LiferayWebservice-GetStarted-ConfigureSolrIndex]]
@@ -139,10 +134,10 @@ Configure Solr Index
 ~~~~~~~~~~~~~~~~~~~~
 
 This webservice requires a instance of Apache Sol running with
-https://wiki.dlr.de/confluence/display/KnowledgeFinder/Dataimport+-+Get+started[KnowledgeFinder
-II - Solr Index]:
+https://github.com/KnowledgeFinder/KnowledgeFinderDataimport[KnowledgeFinder
+II - Dataimport]:
 
-*/de.dlr.knowledgefinderII.webapp.webservice.<projectname>/src/main/resources/webservice.properties*
+*/webservice.config.<projectname>/src/main/resources/webservice.properties*
 
 [source,theme:,Default;,brush:,bash;,gutter:,false]
 ----
