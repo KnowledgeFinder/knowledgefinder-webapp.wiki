@@ -1,0 +1,192 @@
+:toc:
+:toclevels: 4
+:tocplacement!:
+Before starting, please make sure you already set up the general
+KnowledgeFinder requirements:
+link:KnowledgeFinder-II---Prerequisites[KnowledgeFinder II- Prerequisites]
+
+Also this portlet requires a instance of
+link:KnowledgeFinder-II---Liferay-Webservice[KnowledgeFinderII - Liferay Webservice] running on the same machine.
+
+toc::[]
+
+[[Frontend-Getstarted-Installtheprerequisites]]
+Install the prerequisites
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+You need to be able to install and run commands via node.js and npm.
+This can be done with:
+
+* Eclipse extension: +
+** Spring IDE from
+http://dist.springsource.com/release/TOOLS/update/e4.3/ (you only need
+to install the components containing the phrase "Spring IDE")
+* Standart node.js installation:
+** Download and Install Node.js (https://nodejs.org/en/) or via package
+manager
+
+[[Frontend-Getstarted-InstallNode.jsprojectdependencies:]]
+Install Node.js project dependencies:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+invoke the command `npm install` on the file `package.json`, located in
+the root of `de.dlr.knowledgefinderII.webapp.frontend`
+
+package.json contains all necessary modules needed in this project and
+the above command will install all the listed modules.
+
+[[Frontend-Getstarted-Checkout,Build,andDeploy]]
+Checkout, Build, and Deploy
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[[Frontend-Getstarted-Deployproject]]
+Deploy project
+^^^^^^^^^^^^^^
+
+[[Frontend-Getstarted-Checkoutparent-parentprojectifnotalreadydone]]
+Checkout  parent-parent project (if not already done)
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+1.  If not already done clone the repository at
+https://gitlab-ee.sc.dlr.de/KnowledgeFinder/KnowledgeFinder.git
+
+
+
+Icon
+
+To build the project another settings configuration project is needed.
+For a list see
+link:KnowledgeFinder-II---Instances[KnowledgeFinder II -
+Instances]
+
+On this site the already included example configuration is used to
+describe the configuration
+
+Icon
+
+There are several themes to choose from:
+
+* https://svn.sistec.dlr.de/svn/KnowledgeFinderII/Projects/STRADA/trunk/de.dlr.knowledgefinderII.webapp.theme.strada
+(https://svn-dmz.sistec.dlr.de/svn/KnowledgeFinderII/Projects/STRADA/trunk/de.dlr.knowledgefinderII.webapp.theme.strada[DMZ])
+* https://svn.sistec.dlr.de/svn/KnowledgeFinderII/Core/trunk/de.dlr.knowledgefinderII.webapp.theme.dlr
+(https://svn-dmz.sistec.dlr.de/svn/KnowledgeFinderII/Core/trunk/de.dlr.knowledgefinderII.webapp.theme.dlr[DMZ])
+
+[[Frontend-Getstarted-Buildproject]]
+Build project
++++++++++++++
+
+Make sure the the modul de.dlr.knowledgefinderII.webapp.frontend is
+used:
+
+*de.dlr.knowledgefinderII.webapp/pom.xml*
+
+[source,theme:,Default;,brush:,xml;,gutter:,false]
+----
+...
+<modules>
+    ...
+    <module>../de.dlr.knowledgefinderII.webapp.frontend</module>
+</modules>
+...
+----
+
+otherwise
+see link:Liferay-Webservice---Get-Started#LiferayWebservice-GetStarted-buildproject[Liferay
+Webservice - Get Started] to build frontend together with the webservice
+
+To build the theme: replace flavor with the name of the theme i.e. dlr
+
+* Command line:
++
+[source,theme:,Default;,brush:,powershell;,gutter:,false]
+----
+cd ./de.dlr.knowledgefinderII.webapp.theme.<flavor>/
+mvn clean install
+----
++
+If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
+g. to `-Xmx512m`.
+* Eclipse: 
+** Add new Maven Run Configuration with base directory
+`${workspace_loc:/de.dlr.knowledgefinderII.webapp.theme.<flavor>}`, goal
+`clean install`` `to build the webservice project.
+
+[[Frontend-Getstarted-Addautodeploy]]
+Add auto deploy
++++++++++++++++
+
+see link:Liferay-Webservice---Get-Started#LiferayWebservice-GetStarted-autodeploy[Liferay
+Webservice - Get Started] to build frontend portlet together with the
+webservice
+
+To build theme: replace flavor with the name of the theme i.e. dlr
+
+* Command line:
++
+[source,theme:,Default;,brush:,powershell;,gutter:,false]
+----
+cd ./de.dlr.knowledgefinderII.webapp.theme.<flavor>/
+mvn liferay:deploy
+----
++
+If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
+g. to `-Xmx512m`.
+* Eclipse: 
+** Add new Maven Run Configuration with base directory
+`${workspace_loc:/de.dlr.knowledgefinderII.webapp.theme.<flavor>}`, goal
+`liferay:deploy`` `to build the webservice project.
+
+[[Frontend-Getstarted-ConfigureWebservice]]
+Configure Webservice
+~~~~~~~~~~~~~~~~~~~~
+
+This portlet requires a instance of
+link:KnowledgeFinder-II---Liferay-Webservice[KnowledgeFinder
+II - Liferay Webservice] running on the same machine or the server have
+to set headers needed for __Cross-origin resource sharing__. 
+
+Icon
+
+http://www.w3.org/TR/XMLHttpRequest/ https://www.w3.org/TR/cors/
+
+
+
+*src/main/resources/server.properties*
+
+*de.dlr.knowledgefinderII.frontend.portal/src/main/resources/server.properties*
+
+[source,theme:,Default;,brush:,bash;,gutter:,false]
+----
+host=http://localhost:8080
+url=/api/jsonws/KnowledgeFinderWebservice.knowledgefinder/
+urlDocuments=get-documents/
+urlNodes=get-nodes/
+----
+
+[[Frontend-Getstarted-InstallPortletsandTheme]]
+*Install Portlets and Theme +
+*
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1.  start Liferay Server (see
+link:Liferay-Webservice---Get-Started#LiferayWebservice-GetStarted-startLiferayServer[Liferay
+Webservice - Get Started])
+2.  log into the portal
+3.  deploy werservice and frontend portlets, as well as the theme (see
+auto deploy)
+4.  add the application to the site. See
+http://www.liferaysavvy.com/2014/06/install-portlet-applications-in-liferay.html
+5.  click edit page button and in the top left hand section of the
+webpage
+6.  1.  select Look and Feel
+2.  select Define a specific look and feel for this page.
+3.  find and select your theme
+4.  Save the configuratio +
+ +
+
+
+

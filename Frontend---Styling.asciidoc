@@ -1,0 +1,29 @@
+
+[[Frontend-Styling-CompileLess]]
+Compile Less
+~~~~~~~~~~~~
+
+In a console execute one of the grunt jops with
+
+[source,theme:,Default;,brush:,bash;,gutter:,false]
+----
+grunt [jop name]
+----
+
+If no jop name is provided, the default jop is executed.
+
+[cols=",",options="header",]
+|==========================================================
+|jop name |description
+|styles |will compile the less to CSS files
+|default |will compile the less files to minified CSS files
+|==========================================================
+
+....
+
+....
+
+
+
+
+

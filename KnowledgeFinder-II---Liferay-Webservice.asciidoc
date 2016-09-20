@@ -1,0 +1,32 @@
+The Liferay Webservice for the project
+https://github.com/KnowledgeFinder/KnowledgeFinderCore[KnowledgeFinder II] provides a
+webservice which reads the information contained in the
+https://github.com/KnowledgeFinder/KnowledgeFinderDataimport[KnowledgeFinder II - Dataimport] and supplies it in JSON format consonant with the user permissions (Roles).
+
+[[KnowledgeFinderII-LiferayWebservice-Features]]
+Features
+~~~~~~~~
+
+* Webservices functions +
+** Querying documents (get-documents)
+** Counting attributes for a query (get-nodes)
+* Role-based access control (Liferay users) +
+** Document-level accessibility
+** Field (attribute)-level accessibility
+
+The instances for this webservice can be found at
+https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/Example-configuration[KnowledgeFinder II - Instances].
+
+[[KnowledgeFinderII-LiferayWebservice-Documentation]]
+Documentation
+~~~~~~~~~~~~~
+
+* link:Liferay-Webservice---User-Documentation[Liferay
+Webservice - User Documentation]
+* link:Liferay-Webservice---Developer-documentation[Liferay
+Webservice - Developer Documentation]
+* link:Liferay-Webservice---Administration-Documentation[Liferay
+Webservice - Administration Documentation]
+
+image:attachments/37499835/64192750.png[image,width=500]
+

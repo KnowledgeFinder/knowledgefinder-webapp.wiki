@@ -1,0 +1,227 @@
+
+[[LiferayWebservice-UserDocumentation-Getdocuments(simple)]]
+Get documents (simple)
+~~~~~~~~~~~~~~~~~~~~~~
+
+Parameters:
+
+* * query * java.lang.String - Solr q parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#q) +
+
+* * filterQuery * java.lang.String -  solr fq parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#fq) +
+
+Response:
+
+*Json Response*
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+{
+    "start": null (not used),
+    "rows": null (not used),
+    "numFound": number of documents found,
+    "docs": [list of documents(only Id field)]
+}
+----
+
+[[LiferayWebservice-UserDocumentation-Getdocuments]]
+Get documents
+~~~~~~~~~~~~~
+
+Parameters:
+
+* * query * java.lang.String - Solr q parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#q)
+* *filterQuery * java.lang.String -  solr fq parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#fq)
+* *fields * java.lang.String - solr fl parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#fl)
+* ** ***start * java.lang.String - solr start parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#start)
+* *rows*  java.lang.String - solr rows  parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#rows)
+* *sort*  java.lang.String - solr sort  parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#sort)
+* *highlightFields*  java.lang.String - solr hl.fl parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#q[http://wiki.apache.org/solr/HighlightingParameters#hl.fl])
+
+Response:
+
+*Json Response*
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+{
+    "start": start parameter value,
+    "rows": rows parameter value,
+    "numFound": number of documents found,
+    "docs": [list of documents with the fields indicated and hightlighted if they are indicated in highlightFields]
+}
+----
+
+[[LiferayWebservice-UserDocumentation-Getnodes(simple)]]
+Get nodes (simple)
+~~~~~~~~~~~~~~~~~~
+
+Parameters:
+
+* * query * java.lang.String - Solr q parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#q) +
+* * filterQuery * java.lang.String -  solr fq parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#fq)
+* *groups * java.lang.String - solr facets to count
+(https://wiki.apache.org/solr/SimpleFacetParameters#facet.field) 
+
+Response:
+
+*Json Response*
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+{
+    groupName1:[{"count": number count,"id": id value,"name":name value,"query": query_string}, ... ],
+    groupName2:[{"count": number count,"id": id value,"name":name value,"query": query_string}, ... ]
+}
+----
+
+[[LiferayWebservice-UserDocumentation-Getnodes]]
+Get nodes
+~~~~~~~~~
+
+Parameters:
+
+* * query * java.lang.String - Solr q parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#q) +
+* * filterQuery * java.lang.String -  solr fq parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#fq)
+* *groups * java.lang.String - solr facets to count
+(https://wiki.apache.org/solr/SimpleFacetParameters#facet.field) 
+* * groupsAnyValue * java.lang.String - an extra counter to know how
+many documents have any value of this group 
+* *limit * java.lang.String - solr facet.parameter
+(https://wiki.apache.org/solr/SimpleFacetParameters#facet.limit) 
+
+Response:
+
+*Json Response*
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+{
+    groupName1:[{"count": number count,"id": id value,"name":name value,"query": query_string}, ..., {"count": any in group,"id":"_ANY","name":"_ANY","query":"groupName1:[\"\" TO *]"}]} ],
+    groupName2:[{"count": number count,"id": id value,"name":name value,"query": query_string}, ..., {"count": any in group,"id":"_ANY","name":"_ANY","query":"groupName2:[\"\" TO *]"}]} ],
+}
+----
+
+[[LiferayWebservice-UserDocumentation-Exportdocuments(simple)]]
+Export documents (simple)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Parameters:
+
+* * query * java.lang.String - Solr q parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#q) +
+
+* * filterQuery * java.lang.String -  solr fq parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#fq)
+* *exportType* java.lang.String - name of the export type (currently
+only "bibtex") +
+
+Response:
+
+*Json Response*
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+{
+    "start": null (not used),
+    "rows": null (not used),
+    "numFound": number of documents found,
+    "docs": [list of documents(only Id field)]
+}
+----
+
+[[LiferayWebservice-UserDocumentation-Exportdocuments]]
+Export documents
+~~~~~~~~~~~~~~~~
+
+Parameters:
+
+* * query * java.lang.String - Solr q parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#q)
+* *filterQuery * java.lang.String -  solr fq parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#fq)
+* *fields * java.lang.String - solr fl parameter
+(http://wiki.apache.org/solr/CommonQueryParameters#fl)
+* ** *****exportType* **java.lang.String - name of the export type
+(currently only "bibtex")
+
+Response:
+
+*Json Response*
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+{
+    "start": null (not used),
+    "rows": null (not used),
+    "numFound": number of documents found,
+    "docs": [list of documents]
+}
+----
+
+
+
+[[LiferayWebservice-UserDocumentation-Howtousetheparameters]]
+How to use the parameters
+-------------------------
+
+[[LiferayWebservice-UserDocumentation-PassingParametersasPartofaURLPath]]
+Passing Parameters as Part of a URL Path
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can pass parameters as part of the URL path. After the service URL,
+just specify method parameters in name-value pairs. Parameter names must
+be formed from method argument names by converting them from camelCase
+to names using all lower case and separated-by-dash. Here’s an example
+of calling one of the portal’s services:
+
+....
+http://localhost:8080/api/jsonws/dlapp/get-file-entries/repository-id/10172/folder-id/0
+... 
+....
+
+[[LiferayWebservice-UserDocumentation-PassingParametersasaURLQuery]]
+Passing Parameters as a URL Query
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can pass in parameters as request parameters. Parameter names are
+specified as is (e.g. camelCase) and are set equal to their argument
+values, like this:
+
+`http://localhost:8080/api/jsonws/dlapp/get-file-entries?repositoryId=10172&folderId=0... `
+
+[[LiferayWebservice-UserDocumentation-SendingNULLValues]]
+Sending NULL Values
+~~~~~~~~~~~~~~~~~~~
+
+To pass a `null` value for an argument, prefix the parameter name with a
+dash. Here’s an example:
+
+....
+.../dlsync/get-d-l-sync-update/company-id/10151/repository-id/10195/-last-access-date
+...
+....
+
+Icon
+
+Read more in
+https://www.liferay.com/de/documentation/liferay-portal/6.2/development/-/ai/json-web-services-liferay-portal-6-2-dev-guide-05-en
+
+
+
+
+
+
+

@@ -1,0 +1,411 @@
+:toc:
+:toc-placement!:
+:toclevels: 0
+toc::[]
+[[Frontend-UserDocumentation-Full-Textsearch]]
+Full-Text search
+~~~~~~~~~~~~~~~~
+
+[ link:#Frontend-UserDocumentation-Simplesearch[Simple search] ] [
+link:#Frontend-UserDocumentation-Matchedphrasesearch[Matched phrase
+search] ] [
+link:#Frontend-UserDocumentation-Disjunctivesearch[Disjunctive search] ]
+[ link:#Frontend-UserDocumentation-Conjunctivesearch[Conjunctive search]
+] [ link:#Frontend-UserDocumentation-Exclusivesearch[Exclusive search] ]
+[ link:#Frontend-UserDocumentation-Wildcardsearches[Wildcard searches] ]
+[ link:#Frontend-UserDocumentation-Fuzzysearch[Fuzzy search] ]
+
+
+
+
+
+image:attachments/37500399/37749842.png[image]
+
+The full-text field searchs the given value in title, description,
+authors and keywords of the documents.
+
+[[Frontend-UserDocumentation-Simplesearch]]
+Simple search
+^^^^^^^^^^^^^
+
+By default it search for content that contains any of the given values.
+
+[[Frontend-UserDocumentation-Example]]
+Example
++++++++
+
+This search look for documents with 'germany' or  '2002'
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+germany 2002
+----
+
+[[Frontend-UserDocumentation-Matchedphrasesearch]]
+Matched phrase search
+^^^^^^^^^^^^^^^^^^^^^
+
+Use double quotes to search for content that contains exactly a phrase.
+
+[[Frontend-UserDocumentation-Example.1]]
+Example
++++++++
+
+This search look for documents that contain exactly 'germany 2002'
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+"germany 2002"
+----
+
+[[Frontend-UserDocumentation-Disjunctivesearch]]
+*Disjunctive* search
+^^^^^^^^^^^^^^^^^^^^
+
+Use OR operador to search for content that contains one of the given
+terms.
+
+[[Frontend-UserDocumentation-Example.2]]
+Example
++++++++
+
+To search for content that contains 'germany' or '2002', use the
+operator OR in capital letters.
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+germany OR 2002
+----
+
+[[Frontend-UserDocumentation-Conjunctivesearch]]
+*Conjunctive* search
+^^^^^^^^^^^^^^^^^^^^
+
+Use AND operador to search for content that contains all given  terms.
+
+[[Frontend-UserDocumentation-Example.3]]
+Example
++++++++
+
+To search for content that contains 'germany' and '2002', use the
+operator AND in capital letters.
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+germany AND 2002
+----
+
+[[Frontend-UserDocumentation-Exclusivesearch]]
+Exclusive search
+^^^^^^^^^^^^^^^^
+
+Use - or NOT to exclude documents that contains a value.
+
+[[Frontend-UserDocumentation-Example.4]]
+Example
++++++++
+
+To search for content that contains 'germany' but NOT '2002', use the
+operator - or NOT in capital letters.
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+germany NOT 2002
+germany -2002
+----
+
+[[Frontend-UserDocumentation-Wildcardsearches]]
+Wildcard searches
+^^^^^^^^^^^^^^^^^
+
+Use wirdcards ? (one character) and  *(multiple characters) to
+substitute a character as a stand in for any word or letter in a search
+phrase.
+
+[[Frontend-UserDocumentation-Examples]]
+Examples
+++++++++
+
+To search for '2030' or '2010' you can use a question mark as a
+wildcard:
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+20?0
+----
+
+To search for 'german' or 'germany' you can use an asterisk as a
+wildcard:
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+german*
+----
+
+You can use wildcards anywhere within a word, even at the very
+beginning:
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+*rmany
+----
+
+ +
+You can also combine search characters to get the exact word. For
+example the search term below will return 'germany' but not 'german':
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+ge*man?
+----
+
+[[Frontend-UserDocumentation-Fuzzysearch]]
+Fuzzy search
+^^^^^^^^^^^^
+
+Use a tilde character to find words spelled similarly.
+
+To search for traffic, if unsure about spelling:
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+trafic~
+----
+
+
+
+
+
+[[Frontend-UserDocumentation-Navigation]]
+Navigation
+~~~~~~~~~~
+
+[ link:#Frontend-UserDocumentation-Actions[Actions] ] [
+link:#Frontend-UserDocumentation-Interactions[Interactions] ]
+
+
+
+
+
+
+image:attachments/37500399/37749841.png?effects=border-simple,shadow-kn[image,width=500]
+
+The navigation menu shows all the properties in groups. For each menu
+item it is shown the number of documents with this property for the
+current selection. If it is 0, this item is deactivate".
+
+[[Frontend-UserDocumentation-Actions]]
+Actions
+^^^^^^^
+
+[[Frontend-UserDocumentation-Selectanddeselectanitem]]
+Select and deselect an item
++++++++++++++++++++++++++++
+
+When you click in a text of one item, it will used for filtering the
+documents. By clicking in 
+image:attachments/37500399/37749843.png[image] you deselected it for
+searching.
+
+[[Frontend-UserDocumentation-HideinGraphandShowinGraph]]
+"Hide in Graph" and "Show in Graph"
++++++++++++++++++++++++++++++++++++
+
+By clicking the buttons "Hide in Graph" and "Show in Graph" you can
+select which subelements of the main items will be removed or added for
+the link:#Frontend-UserDocumentation-DataExp[Data Exploration].
+
+[[Frontend-UserDocumentation-ShowGroupandHideGroup]]
+"Show Group" and "Hide Group"
++++++++++++++++++++++++++++++
+
+By clicking the buttons "Show Group" and "Hide Group" you can select
+which sublements of a group will be removed or added for the
+link:#Frontend-UserDocumentation-DataExp[Data
+Exploration]https://wiki.dlr.de/confluence/pages/viewpage.action?pageId=37500399#Visualization-UserDocumentation-DataExploration[].
+
+[[Frontend-UserDocumentation-Interactions]]
+Interactions
+^^^^^^^^^^^^
+
+[[Frontend-UserDocumentation-Mouseoveranitem]]
+Mouse over an item
+++++++++++++++++++
+
+If you move the mouse pointer over an active item, this node and all its
+related nodes will be highlighted in the
+link:#Frontend-UserDocumentation-DataExp[Data Exploration]. In the
+http://wiki.dlr.de#Results[Results] list, all the documents with this
+attribute will be highlighted.
+
+An Information message is shown with the properties of this element.
+
+
+
+[[Frontend-UserDocumentation-DataExploration]]
+Data Exploration
+~~~~~~~~~~~~~~~~
+
+[ link:#Frontend-UserDocumentation-Nodes[Nodes] ] [
+link:#Frontend-UserDocumentation-Edges[Edges] ]
+
+
+
+
+
+image:attachments/37500399/37749844.png?effects=border-simple,shadow-kn[image]
+
+The Data Exploration Graph represents the metadata of the current
+documents and the relations between them.
+
+[[Frontend-UserDocumentation-Nodes]]
+Nodes
+^^^^^
+
+Each node represents a mentadata. Its size and the number of documents
+with this metadata are directly proportional.
+
+[[Frontend-UserDocumentation-Selectanitem]]
+Select an item
+++++++++++++++
+
+When you click in one item, it will used for filtering the documents. By
+clicking in  image:attachments/37500399/37749843.png[image] on
+the link:#Frontend-UserDocumentation-Navigation[Navigation]
+or link:#Frontend-UserDocumentation-Currentselection[Current selection]
+you remove it from the query string.
+
+[[Frontend-UserDocumentation-Mouseover]]
+Mouse over
+++++++++++
+
+If the mouse is over one node, all the nodes without a directly relation
+with it will be lowlighted. In the
+link:#Frontend-UserDocumentation-Results[Results] list, all the
+documents with this attribute will be highlighted. +
+In the
+https://wiki.dlr.de/confluence/pages/editpage.action?pageId=37500399#Visualization-UserDocumentation-Navigation[Navigation],
+this attribute is also highlighted.
+
+An Information message is shown with the properties of this element.
+
+[[Frontend-UserDocumentation-Edges]]
+Edges
+^^^^^
+
+Each edge represents a relation between two mentadatas. Its width is
+directly proportional with the numbers of documents that have both
+attributes and its length is inversely proportional.
+
+[[Frontend-UserDocumentation-Selectanedge]]
+Select an edge
+++++++++++++++
+
+When you click in one edge, its both nodes will used for filtering the
+current documents.
+
+[[Frontend-UserDocumentation-Mouseover.1]]
+Mouse over
+++++++++++
+
+If the mouse is over one edge, all the nodes without a directly relation
+with its extremes will be lowlighted. In the
+link:#Frontend-UserDocumentation-Results[Results] list, all the
+documents with both attributes will be highlighted. +
+In the link:#Frontend-UserDocumentation-Navigation[Navigation], these
+attributes are also highlighted.
+
+An Information message is shown with the properties of this edge.
+
+
+
+[[Frontend-UserDocumentation-Results]]
+Results
+~~~~~~~
+
+[ link:#Frontend-UserDocumentation-Sorting[Sorting] ] [
+link:#Frontend-UserDocumentation-Resultscounter[Results counter] ] [
+link:#Frontend-UserDocumentation-Moreinformation[More information] ] [
+link:#Frontend-UserDocumentation-Texthighlighting[Text highlighting] ] [
+link:#Frontend-UserDocumentation-Interactions.1[Interactions] ]
+
+
+
+
+
+
+
+
+image:attachments/37500399/37749845.png?effects=border-simple,shadow-kn[image,width=900]
+
+[[Frontend-UserDocumentation-Sorting]]
+Sorting
+^^^^^^^
+
+By selecting one of the options of the field "Sort by" you can select
+how to sort the results list of the current documents.
+
+* A-Z Title: list in alphabetical order
+* Z-A Title: list in reverse alphabetical order
+* Relevante: from highest score to lowest score
+* Actuality: Modified Date Newest to Oldest
+
+[[Frontend-UserDocumentation-Resultscounter]]
+Results counter
+^^^^^^^^^^^^^^^
+
+When the list of documents changes, the counter is updated.
+
+[[Frontend-UserDocumentation-Moreinformation]]
+More information
+^^^^^^^^^^^^^^^^
+
+For each document there is a link "More information" to open a popup
+window with all its available information.
+
+[[Frontend-UserDocumentation-Texthighlighting]]
+Text highlighting
+^^^^^^^^^^^^^^^^^
+
+If a
+https://wiki.dlr.de/confluence/pages/editpage.action?pageId=37500399#Visualization-UserDocumentation-Full-Textsearch[Full-Text
+search] is activated, these strings in all the titles and descriptions
+are highlighted.
+
+
+
+link:[Image Hightlighting]
+
+image:attachments/37500399/37749849.png?effects=border-simple,shadow-kn[image,width=900] 
+
+image:attachments/37500399/37749847.png?effects=border-simple,shadow-kn[image]
+
+[[Frontend-UserDocumentation-Interactions.1]]
+Interactions
+^^^^^^^^^^^^
+
+[[Frontend-UserDocumentation-Mouseover.2]]
+Mouse over
+++++++++++
+
+When the mouse moves over a document, all the nodes without a directly
+relation with document will be lowlighted .In the
+link:#Frontend-UserDocumentation-Navigation[Navigation], all its
+attributes are also highlighted.
+
+
+
+[[Frontend-UserDocumentation-Currentselection]]
+Current selection
+~~~~~~~~~~~~~~~~~
+
+
+
+link:[Image Selection]
+
+image:attachments/37500399/37749848.png?effects=border-simple,shadow-kn[image]
+
+In the current selection the user can deactivate all the current filters
+and searched strings. By clicking element it will removed from the query
+string.
+
