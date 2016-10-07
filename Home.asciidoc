@@ -1,8 +1,35 @@
-____
-.*Info*
-The complete documentation can be found in the core project: https://github.com/DLR-SC/KnowledgeFinderCore/wiki[KnowledgeFinderCore]
-____
-== Available Pages
+ifdef::env-github[]
+:note-caption: :information_source:
+endif::[]
+
+NOTE: The complete documentation can be found in the core project: link:https://github.com/DLR-SC/KnowledgeFinderCore/wiki[KnowledgeFinderCore]
+
+The Liferay Webservice for the project KnowledgeFinder II provides a webservice which reads the information contained in the xref:https://github.com/DLR-SC/KnowledgeFinderCore/wiki#available-pages[KnowledgeFinder II - Dataimport] and supplies it in JSON format with the user permissions (Roles).
+
+Features
+~~~~~~~~
+
+* Webservices functions
+** Querying documents (get-documents)
+** Counting attributes for a query (get-nodes)
+* Role-based access control (Liferay users)
+** Document-level accessibility
+** Field (attribute)-level accessibility
+
+A list of configuration projects can be found at xref:https://github.com/DLR-SC/KnowledgeFinderCore/wiki#available-pages[KnowledgeFinder II - Instances]
+
+[[KnowledgeFinderII-Liferaywebservice-Documentation]]
+
+Documentation
+~~~~~~~~~~~~~
+
+* link:Liferay-Webservice---User-Documentation[LiferayWebservice - User Documentation]
+* link:Liferay-Webservice---Developer-documentation[LiferayWebservice - Developer documentation]
+* link:Liferay-Webservice---Administration-Documentation[LiferayWebservice - Administration Documentation]
+* link:Dataimport---Licenses[Dataimport - Licenses]
+
+Extra links
+~~~~~~~~~~~
 
 * link:KnowledgeFinder-II---Liferay-Webservice[KnowledgeFinderII - Liferay Webservice]
 ** link:Liferay-Webservice---Administration-Documentation[LiferayWebservice - Administration Documentation]
