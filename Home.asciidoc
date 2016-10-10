@@ -26,7 +26,7 @@ Documentation
 * link:Liferay-Webservice---User-Documentation[LiferayWebservice - User Documentation]
 * link:Liferay-Webservice---Developer-documentation[LiferayWebservice - Developer documentation]
 * link:Liferay-Webservice---Administration-Documentation[LiferayWebservice - Administration Documentation]
-* link:Dataimport---Licenses[Dataimport - Licenses]
+* link:Liferay-Webservice---Licenses[LiferayWebservice - Licenses]
 
 Extra links
 ~~~~~~~~~~~
