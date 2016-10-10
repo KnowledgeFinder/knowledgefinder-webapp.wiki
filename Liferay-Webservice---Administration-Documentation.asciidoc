@@ -1,69 +1,64 @@
+ifdef::env-github[]
+:note-caption: :information_source: 
+:warning-caption: :warning: 
+endif::[]
 
-[[LiferayWebservice-AdministrationDocumentation-Installinstructions]]
-Install instructions
---------------------
+:toc:
+:toc-placement!:
+toc::[]
 
-1.  install liferay +
+
+= Install instructions
+. install liferay +
 e.g. by coping the liferay zip to /opt and unzip it
-2.  create deploy folder in liferay installation +
- /opt/liferay-portal-6.2-ce-ga2/deploy
-3.  install knowledgefinder II liferay plugins +
+. create deploy folder in liferay installation +
+`/opt/liferay-portal-6.2-ce-ga2/deploy`
+. install knowledgefinder II liferay plugins +
 e.g. by coping wars to the deploy folder +
-IMPORTANT: the owner of the war files should be the same who is starting
-Lifray
-4.  create a service configuration to start and stop liferay +
+:exclamation: the owner of the war files should be the same who is starting
+Liferay
+. create a service configuration to start and stop liferay +
 e.g. by adapting the the example service configuration to your system
 and save it under /etc/init.d/liferay +
 the service can than be started or stoped with /etc/init.d/liferay start
 (or stop) +
-IMPORTENT: if the port 8080 is already in use, the tomcat in liferay
+:exclamation: if the port 8080 is already in use, the tomcat in liferay
 needs to be configured +
 also note the example configuration assums that liferay should be
 started by a user named liferay
-5.  start liferay +
-to varify that liferay is running call
+. start liferay +
+to verify that liferay is running call
 http://SERVER_NAME:8983/solr[http://SERVER_NAME:8080] (or the port
 tomact is running on)
-6.  add the knowledgefinder plugin to lifray (see developer doku) +
-IMPORTANT (if liefray is started be user liferay): For the autodeploy
-folder in liferay to work, the owner and the group of the .war need to
+. add the knowledgefinder plugin to liferay (see link:Liferay-Webservice---Developer-documentation[LiferayWebservice - Developer documentation]) +
+:exclamation: If liferay is initiated by user liferay :arrow_right: For the autodeploy
+folder in liferay to work, the owner and the group of the `.war` need to
 be chaneged to liferay as well.
-7.  configure Liferay to use the same roles as the plugins do: +
-a. login +
-b. go to Admin -->Control Panel --> Roles +
-c. add Regular Role
+. configure Liferay to use the same roles as the plugins do: +
+.. login +
+.. go to Admin :arrow_forward: Control Panel :arrow_forward: Roles +
+.. add Regular Role
 
-
-
-Icon
-
-If static data (like the data source) needs to be accessed by the
-webpage, the service.xml of the tomcat needs to be modified:
-
+NOTE: If static data (like the data source) needs to be accessed by the
+webpage, the service.xml of the tomcat needs to be modified: +
 Under Host add a Context element with the attributes docBase and path.
 "docBase" is the absolute path to the folder with the static data and
 "path" the path that is displayed in the url.
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false] 
 ----
 <Host ...>
     ...
     <Context docBase="/srv/PROJECT_NAME/data" path="/data" />
 </Host>
-----
+---- 
+See link:http://www.moreofless.co.uk/static-content-web-pages-images-tomcat-outside-war/[Serving static content from outside of WAR using Apache Tomcat] for more information.
 
-See
-http://www.moreofless.co.uk/static-content-web-pages-images-tomcat-outside-war/
-for more information.
-
-
-[[LiferayWebservice-AdministrationDocumentation-ExampleofServiceconfigurationforDebianmachines]]
-Example of Service configuration for Debian machines
-----------------------------------------------------
+= Example of Service configuration for Debian machines
 
 */etc/init.d/liferay*
 
-[source,theme:,Default;,brush:,powershell;,gutter:,false]
+[source,bash,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
 #!/bin/bash
 
@@ -100,3 +95,172 @@ esac
 exit 0
 ----
 
+= Configuration
+== Configure Roles
+
+WARNING: Missing: +
+How do the role configurations relate to each other? (All roles inherit
+from default. They extent default (NOT overwrite). ) +
+Can you chain roles? How? +
+Example with Includes? Why is there an empty role "anonymus"?
+
+The config files are located in src/main/resources/config.
+
+You have to specify a default behavior and zero or more special cases,
+called roles.
+
+A minimum xml for this project looks like this:
+
+*minimum XML config file*
+
+[source,xml,theme:,Default;,brush:,java;,gutter:,false]
+----
+<?xml version= "1.0" encoding='UTF-8'?>
+<!DOCTYPE document SYSTEM "config.dtd">
+<document>
+    <default>
+    </default>
+</document>
+----
+
+Every default or role element can contain a fields element. This fields
+element have to contain at least one field element, which themselves
+have to contain a name and a value element.
+
+The structure of an xml can then look like this:
+
+*structure of an xml config file*
+
+[source,xml,theme:,Default;,brush:,java;,gutter:,false]
+----
+<?xml version= "1.0" encoding='UTF-8'?>
+<!DOCTYPE document SYSTEM "config.dtd">
+<document>
+    <default>
+        <fields>
+            <field>
+                <name></name>
+                <value></value>
+            </field>
+            <field>
+                <name></name>
+                <value></value>
+            </field>
+        </fields>
+    </default>
+    <role id="example">
+        <fields>
+            <field>
+                <name></name>
+                <value></value>
+            </field>
+        </fields>
+    </role>
+</document>
+----
+
+The possible values for name and value fields will be presented in the
+following table.
+
+In this context the list elements are separated by an comma.
+
+[cols=",,",options="header",]
+|=======================================================================
+|*Name* |meaning |*value*
+|DEFAULT_QUERY |the solr query, if no is provided by the user |a solr
+query. http://wiki.apache.org/solr/CommonQueryParameters#q[more info]
+
+|DEFAULT_FQ |the solr filterquery, if this is not providet by the user
+|a list of solrfilterqueries. http://wiki.apache.org/solr/CommonQueryParameters#fq[more info]
+
+|DEFAULT_FIELDS |the fields the user will see, if this is not provided
+by the user |a list of fields in our database. http://wiki.apache.org/solr/CommonQueryParameters#fl[more info]
+
+|DEFAULT_HL_FIELDS |the fields to highlight, if this is not provided by
+the user |a list of fields in your database. http://wiki.apache.org/solr/CommonQueryParameters#q[more info]
+
+|DEFAULT_SORT_FIELD |the field to sort on, if this is not provided by
+the user |a single fields in your database. http://wiki.apache.org/solr/CommonQueryParameters#sort[more info]
+
+|DEFAULT_SORT_ORDER |the sort order, if this is not provided by the user
+|"asc" for ascending order or "desc" for descending order
+
+|DEFAULT_FACET_LIMIT |the facet limit, if this is not provided by the
+user |a number. https://wiki.apache.org/solr/SimpleFacetParameters#facet.limit[more info]
+
+|APPEND_QUERY |the documents to find have to match this query and the
+query provided by the user |a solr query. http://wiki.apache.org/solr/CommonQueryParameters#q[more info]
+
+|ALLOWED_FIELDS |the user just see the intersection set of
+the ALLOWED_FIELDS and the fields he provide(or the DEFAULT_FIELDS) |a
+list of fields in your database. http://wiki.apache.org/solr/CommonQueryParameters#fl[more info]
+
+|ALLOWED_FACET_FIELDS |the facet fields for the query will be the
+intersection set of the ALLOWED_FACET_FIELDS and facet fields from the
+user |a list of fields in your database. http://wiki.apache.org/solr/CommonQueryParameters#fl[more info]
+
+|=======================================================================
+
+Example config.xml
+
+*Short config presentation*
+
+[source,xml,theme:,Default;,brush:,java;,gutter:,false]
+----
+<?xml version= "1.0" encoding='UTF-8'?>
+<!DOCTYPE document SYSTEM "config.dtd">
+<document>
+    <default>
+        <fields>
+            <field>
+                <name>DEFAULT_QUERY</name>
+                <value>*:*</value>
+            </field>
+            <field>
+                <name>DEFAULT_FIELDS</name>
+                <value>id</value>
+            </field>
+        </fields>
+    </default>
+    <role id="example">
+        <fields>
+            <field>
+                <name>ALLOWED_FIELDS</name>
+                <value>this, is,a, list , id</value>
+            </field>
+        </fields>
+    </role>
+</document>
+----
+
+== Configure Export
+
+*BibTeX*
+
+The bibtex.xml spcifies which fields from the solr index are mapped to
+which bibtex type (e.g. artice, book, etc. for all types see
+http://www.andy-roberts.net/res/writing/latex/bibentries.pdf) or tag
+(e.g. title, author, etc. For all tag see also the previous link. There
+the tags are called fields.)
+
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
+----
+<?xml version= "1.0" encoding='UTF-8'?>
+<!DOCTYPE bibtex SYSTEM "bibtex.dtd">
+<bibtex>
+    <types>
+        <type>
+            <name>${bibtex type}</name>
+            <value>${equivalent to type from index}</value>
+        </type>
+    </types>
+    <tags>
+        <tag>
+            <name>${bibtex tag}</name>
+            <value>${equivalent to tag from index}</value>
+        </tag>
+    </tags>
+</bibtex>
+----
+
+WARNING: Please note: The BibTeX exporter is unable to handle arrays.
