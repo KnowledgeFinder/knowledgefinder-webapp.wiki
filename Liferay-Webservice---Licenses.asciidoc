@@ -1,0 +1,3 @@
+=== Used Projects
+* This project is based on Liferay licensed under LGPL 2.1 and newer, and proprietary. Project home is at http://www.liferay.com/
+
