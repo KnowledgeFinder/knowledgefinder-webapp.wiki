@@ -1,3 +1,219 @@
-* link:Liferay-Webservice---Get-Started[Liferay Webservice - Get Started]
-* link:Liferay-Webservice---Implementing[Liferay Webservice - Implementing]
+:ifdef: env-github
+:note-caption: :information_source: 
+:warning-caption: :warning: 
+endif::[]
 
+:toc:
+:toclevels: 1
+:toc-placement!:
+
+NOTE: Before starting, please make sure you already set up the general
+KnowledgeFinder requirements:
+https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Prerequisites[KnowledgeFinder II - Prerequisites] +
+Also this webservice requires an instance of Apache Solr running with
+https://github.com/KnowledgeFinder/KnowledgeFinderDataimport/wiki[KnowledgeFinder II - Dataimport].
+
+toc::[]
+
+= Get Started
+
+
+== Install the prerequisites
+
+=== Liferay IDE
+
+* optional: needed for having the liferay server option in eclipse
+* search in eclipse marketplace for liferay and install the Liferay IDE
+
+=== Liferay v6.2 CE Server (Tomcat 7)
+
+* Download and unzip
+http://sourceforge.net/projects/lportal/files/Liferay%20Portal/6.2.1%20GA2/liferay-portal-tomcat-6.2-ce-ga2-20140319114139101.zip/download[Liferay Tomcat Bundle 6.2.1 GA2] to an appropriate folder in your filesystem.
+
+== Checkout, Build, and Deploy
+
+==== Checkout
+Clone the repository at https://github.com/KnowledgeFinder/KnowledgeFinderWebservice
+
+NOTE: To build the project another settings configuration project is needed.
+You can find a list of them at https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Instances[KnowledgeFinder II - Instances]. There are also additional information to configure these
+projects.
+
+The main project already includes an example project. The following
+describes how to configure the this.
+
+==== Build project
+comment the usage of the module `de.dlr.knowledgefinderII.webapp.frontend` (only if you want to run the webservice without the frontend/visualization):
+
+*de.dlr.knowledgefinderII.webapp/pom.xml*
+
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
+----
+...
+<modules>
+    ...
+    <!--<module>../de.dlr.knowledgefinderII.webapp.frontend</module>-->
+</modules>
+...
+----
+
+and set lifray directory i.e. `/opt/liferay-portal-6.2-ga2/ `This is the path to your local liferay installation.
+
+*de.dlr.knowledgefinderII/pom.xml*
+
+[source,theme:,Default;,brush:,xml;,gutter:,false]
+----
+...
+<properties>
+    <knowledgefinderII.liferay.dir>/opt/liferay-portal-6.2-ga2/</knowledgefinderII.liferay.dir>
+    ...
+</properties>
+...
+----
+
+* Command line:
++
+[source,theme:,Default;,brush:,powershell;,gutter:,false]
+----
+cd ./de.dlr.knowledgefinderII.webapp/
+mvn clean install
+----
++
+If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
+g. to `-Xmx512m`.
+* Eclipse: 
+** Add new Maven Run Configuration with base directory
+`${workspace_loc:/de.dlr.knowledgefindeII.webapp}`, goal
+`clean install` to build the webservice project.
+
+==== Add auto deploy
+
+run the maven-liferay plugin
+
+* Command line:
++
+[source,theme:,Default;,brush:,powershell;,gutter:,false]
+----
+cd ./de.dlr.knowledgefinderII.webapp/
+mvn liferay:deploy
+----
++
+If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g. to `-Xmx512m`.
+* Eclipse: 
+** Add new Maven Run Configuration with base directory
+`${workspace_loc:/KnowledgeFinderWebservice}`, goal
+`liferay:deploy` to build the webservice project.
+
+== Configure Solr Index
+
+This webservice requires a instance of Apache Sol running with
+https://github.com/KnowledgeFinder/KnowledgeFinderDataimport/wiki/Dataimport---Get-started[KnowledgeFinder
+II - Solr Index]:
+
+*/de.dlr.knowledgefinderII.webapp.webservice.<projectname>/src/main/resources/webservice.properties*
+
+[source,bash,theme:,Default;,brush:,bash;,gutter:,false]
+----
+##
+## Solr connection
+##
+    solr.scheme=http
+    solr.host=localhost
+    solr.port=8983
+    # solr.username=username
+    # solr.password =password
+    solr.core=solr/INSTANCE_NAME
+----
+
+== Configure Liferay Webservices
+
+1.  Go to \{LiferayDirectory}
+2.  create file `portal-ext.properties`
+3.  add "auth.token.check.enabled=false" to file and save
+
+WARNING: Is the auth.token.check disable really necessary? +
+It sounds like a good feature
+https://web.liferay.com/de/community/wiki/-/wiki/Main/Authentication+Token
+and it seems like nothing breaks, when it is not disabled
+
+NOTE: Security in Liferay Services
+https://www.liferay.com/de/documentation/liferay-portal/6.2/development/-/ai/service-security-layers-liferay-portal-6-2-dev-guide-05-en
+
+== Start Liferay Server
+
+==== Eclipse with Liferay IDE
+
+. Open the Servers view
+. Create a new server +
+. Select Liferay, Inc. -> Liferay v6.2 CE Server (Tomcat 7)
+. Provide your Liferay Tomcat directory
+. Start the Server
+
+==== Commandline
+
+To fireup Liferay portal, see https://web.liferay.com/de/quick-start point 3
+
+= Implementing
+
+== How to change the Webservice Interface
+
+The implementation of the Webservice can be find in the class
+KnowledgeFinderServiceImpl which extends the abstract class
+KnowledgeFinderServiceBaseImpl. If you need to change the Webservice
+adding/removing functions or changing the parameters, you have only to
+edit the class +
+KnowledgeFinderServiceImpl and run the webservice builder of the
+liferay-maven plugin, rebuild and redeploy the project in your liferay
+instance.
+
+* Command line:
++
+[source,theme:,Default;,brush:,powershell;,gutter:,false]
+----
+cd ./webservice/
+mvn liferay:build-service clean install liferay:deploy
+----
++
+If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g. to `-Xmx512m`.
+* Eclipse: 
+** Add new Maven Run Configuration with base directory
+`${workspace_loc:/webservice}`, goal
+`liferay:build-service clean install liferay:deploy` to build again
+the webservice project.
+
+== Query Personalization based on User Roles
+
+WARNING: This is not up to date! +
+It could even be completly removed, due to the new implementation this is more of a configuration thing.
+
+The classes which define the peronalization of the Solr Queries ar
+implemented following the
+http://www.oodesign.com/composite-pattern.html[Composite Pattern] and
+http://www.oodesign.com/factory-pattern.html[Factory Pattern]. You can
+find it in the package *de.dlr.knowledgefinderII.webapp.webservice.solr.query.* Using the
+composite class you can combinate the configuration for the user roles.
+For example:
+
+*SolrQueryFactoryMaker.java*
+
+[source,java,theme:,Default;,brush:,java;,gutter:,false]
+----
+...
+List<Role> userRoles = user.getRoles();
+                for (Role r : userRoles) {
+                    SolrQueryFactoryXML factory = getOrCreateSolrQueryFactory(r
+                            .getName());
+                    if (factory.isValid()) {
+                        factoryUser.add(factory);
+                        defaultFactory = factory;
+                    }
+                }
+...
+----
+
+== Getting test coverage
+
+You can create coverage reports by executing the maven goal
+"cobertura:cobertura". The reports will be written in the directory
+target/site/cobertura of the project in which you have executed the
+goal.
