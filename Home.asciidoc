@@ -2,9 +2,9 @@ ifdef::env-github[]
 :note-caption: :information_source:
 endif::[]
 
-NOTE: The complete documentation can be found in the core project: link:https://github.com/DLR-SC/KnowledgeFinderCore/wiki[KnowledgeFinderCore]
+NOTE: The complete documentation can be found in the core project: link:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki[KnowledgeFinderCore]
 
-The Liferay Webservice for the project KnowledgeFinder II provides a webservice which reads the information contained in the xref:https://github.com/DLR-SC/KnowledgeFinderCore/wiki#available-pages[KnowledgeFinder II - Dataimport] and supplies it in JSON format with the user permissions (Roles).
+The Liferay Webservice for the project KnowledgeFinder II provides a webservice which reads the information contained in the xref:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki#available-pages[KnowledgeFinder II - Dataimport] and supplies it in JSON format with the user permissions (Roles).
 
 Features
 ~~~~~~~~
@@ -16,7 +16,7 @@ Features
 ** Document-level accessibility
 ** Field (attribute)-level accessibility
 
-A list of configuration projects can be found at xref:https://github.com/DLR-SC/KnowledgeFinderCore/wiki#available-pages[KnowledgeFinder II - Instances]
+A list of configuration projects can be found at xref:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki#available-pages[KnowledgeFinder II - Instances]
 
 [[KnowledgeFinderII-Liferaywebservice-Documentation]]
 
