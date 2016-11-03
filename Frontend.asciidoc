@@ -27,16 +27,8 @@ For a list of visualisation instances see https://github.com/KnowledgeFinder/kno
 Documentation
 ~~~~~~~~~~~~~
 
-* link:Frontend---User-Documentation[Frontend - User
-Documentation]
-* link:Frontend---Developer-Documentation[Frontend -
-Developer Documentation]
-* link:Frontend---Administration-Documentation[Frontend -
-Administration Documentation]
-
-
-
-
-
-image:attachments/37499955/37749838.png[image,width=300]image:attachments/37499955/64192751.png[image,width=500]
+* link:Frontend---User-Documentation[Frontend - User Documentation]
+* link:Frontend---Developer-Documentation[Frontend - Developer Documentation]
+* link:Frontend---Administration-Documentation[Frontend - Administration Documentation]
+* link:Frontend---Licenses[Frontend - Licenses]
 
