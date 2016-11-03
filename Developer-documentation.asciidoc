@@ -9,9 +9,9 @@ endif::[]
 
 NOTE: Before starting, please make sure you already set up the general
 KnowledgeFinder requirements:
-https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Prerequisites[KnowledgeFinder II - Prerequisites] +
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[KnowledgeFinder - Prerequisites] +
 Also this webservice requires an instance of Apache Solr running with
-https://github.com/KnowledgeFinder/KnowledgeFinderDataimport/wiki[KnowledgeFinder II - Dataimport].
+https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki[KnowledgeFinder - Dataimport].
 
 toc::[]
 
@@ -33,10 +33,10 @@ http://sourceforge.net/projects/lportal/files/Liferay%20Portal/6.2.1%20GA2/lifer
 == Checkout, Build, and Deploy
 
 ==== Checkout
-Clone the repository at https://github.com/KnowledgeFinder/KnowledgeFinderWebservice
+Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-webservice
 
 NOTE: To build the project another settings configuration project is needed.
-You can find a list of them at https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Instances[KnowledgeFinder II - Instances]. There are also additional information to configure these
+You can find a list of them at https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances]. There are also additional information to configure these
 projects.
 
 The main project already includes an example project. The following
@@ -107,7 +107,7 @@ If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g. to `-
 == Configure Solr Index
 
 This webservice requires a instance of Apache Sol running with
-https://github.com/KnowledgeFinder/KnowledgeFinderDataimport/wiki/Dataimport---Get-started[KnowledgeFinder
+https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki/Get-started[KnowledgeFinder
 II - Solr Index]:
 
 */de.dlr.knowledgefinderII.webapp.webservice.<projectname>/src/main/resources/webservice.properties*

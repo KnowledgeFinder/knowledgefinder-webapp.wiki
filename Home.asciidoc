@@ -4,7 +4,7 @@ endif::[]
 
 NOTE: The complete documentation can be found in the core project: link:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki[KnowledgeFinderCore]
 
-The Liferay Webservice for the project KnowledgeFinder II provides a webservice which reads the information contained in the xref:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki#available-pages[KnowledgeFinder II - Dataimport] and supplies it in JSON format with the user permissions (Roles).
+The Liferay Webservice for the project KnowledgeFinder provides a webservice which reads the information contained in the xref:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki#available-pages[KnowledgeFinder - Dataimport] and supplies it in JSON format with the user permissions (Roles).
 
 Features
 ~~~~~~~~
@@ -16,30 +16,30 @@ Features
 ** Document-level accessibility
 ** Field (attribute)-level accessibility
 
-A list of configuration projects can be found at xref:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki#available-pages[KnowledgeFinder II - Instances]
+A list of configuration projects can be found at xref:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki#available-pages[KnowledgeFinder - Instances]
 
-[[KnowledgeFinderII-Liferaywebservice-Documentation]]
+[[KnowledgeFinder-Liferaywebservice-Documentation]]
 
 Documentation
 ~~~~~~~~~~~~~
 
-* link:Liferay-Webservice---User-Documentation[LiferayWebservice - User Documentation]
-* link:Liferay-Webservice---Developer-documentation[LiferayWebservice - Developer documentation]
-* link:Liferay-Webservice---Administration-Documentation[LiferayWebservice - Administration Documentation]
-* link:Liferay-Webservice---Licenses[LiferayWebservice - Licenses]
+* link:User-Documentation[LiferayWebservice - User Documentation]
+* link:Developer-documentation[LiferayWebservice - Developer documentation]
+* link:Administration-Documentation[LiferayWebservice - Administration Documentation]
+* link:Licenses[LiferayWebservice - Licenses]
 
 ////
 Extra links
 ~~~~~~~~~~~
 
-* link:KnowledgeFinder-II---Liferay-Webservice[KnowledgeFinderII - Liferay Webservice]
-** link:Liferay-Webservice---Administration-Documentation[LiferayWebservice - Administration Documentation]
-*** link:Liferay-Webservice---Configuration[LiferayWebservice - Configuration]
-** link:Liferay-Webservice---Developer-documentation[LiferayWebservice - Developer documentation]
-*** link:Liferay-Webservice---Get-Started[LiferayWebservice - Get Started]
-*** link:Liferay-Webservice---Implementing[LiferayWebservice - Implementing]
-** link:Liferay-Webservice---User-Documentation[LiferayWebservice - User Documentation]
-* link:KnowledgeFinder-II---Frontend[KnowledgeFinder II- Frontend]
+* link:Liferay-Webservice[KnowledgeFinder - Liferay Webservice]
+** link:Administration-Documentation[LiferayWebservice - Administration Documentation]
+*** link:Configuration[LiferayWebservice - Configuration]
+** link:Developer-documentation[LiferayWebservice - Developer documentation]
+*** link:Get-Started[LiferayWebservice - Get Started]
+*** link:Implementing[LiferayWebservice - Implementing]
+** link:User-Documentation[LiferayWebservice - User Documentation]
+* link:Frontend[KnowledgeFinder- Frontend]
 ** link:Frontend---Developer-Documentation[Frontend -Developer Documentation]
 *** link:Frontend---Get-started[Frontend - Get started]
 *** link:Frontend---Styling[Frontend - Styling]

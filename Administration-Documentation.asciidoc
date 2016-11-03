@@ -30,7 +30,7 @@ started by a user named liferay
 to verify that liferay is running call
 http://SERVER_NAME:8983/solr[http://SERVER_NAME:8080] (or the port
 tomact is running on)
-. add the knowledgefinder plugin to liferay (see link:Liferay-Webservice---Developer-documentation[LiferayWebservice - Developer documentation]) +
+. add the knowledgefinder plugin to liferay (see link:Developer-documentation[LiferayWebservice - Developer documentation]) +
 :exclamation: If liferay is initiated by user liferay :arrow_right: For the autodeploy
 folder in liferay to work, the owner and the group of the `.war` need to
 be chaneged to liferay as well.

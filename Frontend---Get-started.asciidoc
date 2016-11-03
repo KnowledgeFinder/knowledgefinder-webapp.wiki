@@ -3,10 +3,10 @@
 :tocplacement!:
 Before starting, please make sure you already set up the general
 KnowledgeFinder requirements:
-https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Prerequisites[KnowledgeFinder II- Prerequisites]
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[KnowledgeFinder- Prerequisites]
 
 Also this portlet requires a instance of
-link:KnowledgeFinder-II---Liferay-Webservice[KnowledgeFinderII - Liferay Webservice] running on the same machine.
+link:Liferay-Webservice[KnowledgeFinder - Liferay Webservice] running on the same machine.
 
 toc::[]
 
@@ -51,11 +51,11 @@ Deploy project
 
 
 1.  If not already done clone the repository at
-https://github.com/KnowledgeFinder/KnowledgeFinderWebservice[https://github.com/KnowledgeFinder/KnowledgeFinderWebservice]
+https://github.com/KnowledgeFinder/knowledgefinder-webservice[https://github.com/KnowledgeFinder/knowledgefinder-webservice]
 
 To build the project another settings configuration project is needed.
 For a list see
-link:KnowledgeFinder-II---Instances[KnowledgeFinder II -
+link:Instances[KnowledgeFinder -
 Instances]
 
 On this site the already included example configuration is used to
@@ -64,10 +64,10 @@ describe the configuration
 
 There are several themes to choose from:
 
-* https://svn.sistec.dlr.de/svn/KnowledgeFinderII/Projects/STRADA/trunk/de.dlr.knowledgefinderII.webapp.theme.strada
-(https://svn-dmz.sistec.dlr.de/svn/KnowledgeFinderII/Projects/STRADA/trunk/de.dlr.knowledgefinderII.webapp.theme.strada[DMZ])
-* https://svn.sistec.dlr.de/svn/KnowledgeFinderII/Core/trunk/de.dlr.knowledgefinderII.webapp.theme.dlr
-(https://svn-dmz.sistec.dlr.de/svn/KnowledgeFinderII/Core/trunk/de.dlr.knowledgefinderII.webapp.theme.dlr[DMZ])
+* https://svn.sistec.dlr.de/svn/KnowledgeFinder/Projects/STRADA/trunk/de.dlr.knowledgefinderII.webapp.theme.strada
+(https://svn-dmz.sistec.dlr.de/svn/KnowledgeFinder/Projects/STRADA/trunk/de.dlr.knowledgefinderII.webapp.theme.strada[DMZ])
+* https://svn.sistec.dlr.de/svn/KnowledgeFinder/Core/trunk/de.dlr.knowledgefinderII.webapp.theme.dlr
+(https://svn-dmz.sistec.dlr.de/svn/KnowledgeFinder/Core/trunk/de.dlr.knowledgefinderII.webapp.theme.dlr[DMZ])
 
 [[Frontend-Getstarted-Buildproject]]
 Build project
@@ -89,7 +89,7 @@ used:
 ----
 
 otherwise
-see link:Liferay-Webservice---Get-Started#LiferayWebservice-GetStarted-buildproject[Liferay
+see link:Get-Started#LiferayWebservice-GetStarted-buildproject[Liferay
 Webservice - Get Started] to build frontend together with the webservice
 
 To build the theme: replace flavor with the name of the theme i.e. dlr
@@ -113,7 +113,7 @@ g. to `-Xmx512m`.
 Add auto deploy
 +++++++++++++++
 
-see link:Liferay-Webservice---Get-Started#LiferayWebservice-GetStarted-autodeploy[Liferay
+see link:Get-Started#LiferayWebservice-GetStarted-autodeploy[Liferay
 Webservice - Get Started] to build frontend portlet together with the
 webservice
 
@@ -125,7 +125,7 @@ Configure Webservice
 ~~~~~~~~~~~~~~~~~~~~
 
 This portlet requires a instance of
-link:KnowledgeFinder-II---Liferay-Webservice[KnowledgeFinder
+link:Liferay-Webservice[KnowledgeFinder
 II - Liferay Webservice] running on the same machine or the server have
 to set headers needed for __Cross-origin resource sharing__. 
 
@@ -152,7 +152,7 @@ urlNodes=get-nodes/
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1.  start Liferay Server (see
-link:Liferay-Webservice---Get-Started#LiferayWebservice-GetStarted-startLiferayServer[Liferay
+link:Get-Started#LiferayWebservice-GetStarted-startLiferayServer[Liferay
 Webservice - Get Started])
 2.  log into the portal
 3.  deploy werservice and frontend portlets, as well as the theme (see

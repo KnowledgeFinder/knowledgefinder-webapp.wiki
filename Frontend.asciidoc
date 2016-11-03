@@ -1,10 +1,10 @@
 The Visualization the project
-https://github.com/KnowledgeFinder/KnowledgeFinderCore[KnowledgeFinder II] provides a
+https://github.com/KnowledgeFinder/knowledgefinder-core[KnowledgeFinder] provides a
 Liferay portlet which shows the information obtained
-using link:KnowledgeFinder-II---Liferay-Webservice[KnowledgeFinder
+using link:Liferay-Webservice[KnowledgeFinder
 II - Liferay Webservice] in a metadata-Graph.
 
-[[KnowledgeFinderII-Frontend-Features]]
+[[KnowledgeFinder-Frontend-Features]]
 Features
 ~~~~~~~~
 
@@ -21,9 +21,9 @@ Features
 * Details pop-up
 ** Text highlighting
 
-For a list of visualisation instances see https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Instances[KnowledgeFinderII Instances]
+For a list of visualisation instances see https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder Instances]
 
-[[KnowledgeFinderII-Frontend-Documentation]]
+[[KnowledgeFinder-Frontend-Documentation]]
 Documentation
 ~~~~~~~~~~~~~
 

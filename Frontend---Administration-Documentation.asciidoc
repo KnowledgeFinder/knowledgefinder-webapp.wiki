@@ -4,6 +4,6 @@ Install instructions
 --------------------
 
 see
-link:Liferay-Webservice---Administration-Documentation[Liferay
+link:Administration-Documentation[Liferay
 Webservice - Administration Documentation]
 

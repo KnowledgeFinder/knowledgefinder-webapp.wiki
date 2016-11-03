@@ -4,10 +4,10 @@
 
 Before starting, please make sure you already set up the general
 KnowledgeFinder requirements:
-https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Prerequisites[KnowledgeFinder II - Prerequisites]
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[KnowledgeFinder - Prerequisites]
 
 Also this webservice requires an instance of Apache Solr running with
-https://github.com/KnowledgeFinder/KnowledgeFinderDataimport[KnowledgeFinder II - Dataimport].
+https://github.com/KnowledgeFinder/knowledgefinder-dataimport[KnowledgeFinder - Dataimport].
 
 toc::[]
 
@@ -45,12 +45,12 @@ Checkout
 ++++++++
 
 Clone the repository at
-https://github.com/KnowledgeFinder/KnowledgeFinderWebservice
+https://github.com/KnowledgeFinder/knowledgefinder-webservice
 
 
 To build the project another settings configuration project is needed.
 You can find a list of them at
-https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Instances[KnowledgeFinder II -
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder -
 Instances]. There are also additional information to configure these
 projects.
 
@@ -134,7 +134,7 @@ Configure Solr Index
 ~~~~~~~~~~~~~~~~~~~~
 
 This webservice requires a instance of Apache Sol running with
-https://github.com/KnowledgeFinder/KnowledgeFinderDataimport[KnowledgeFinder
+https://github.com/KnowledgeFinder/knowledgefinder-dataimport[KnowledgeFinder
 II - Dataimport]:
 
 */webservice.config.<projectname>/src/main/resources/webservice.properties*
