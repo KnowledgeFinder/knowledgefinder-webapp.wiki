@@ -30,5 +30,5 @@ Documentation
 * link:Frontend---User-Documentation[User Documentation]
 * link:Frontend---Developer-Documentation[Developer Documentation]
 * link:Frontend---Administration-Documentation[Administration Documentation]
-* link:Licenses[Licenses]
+* link:Liferay-Webservice---Licenses[Licenses]
 

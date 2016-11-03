@@ -21,10 +21,10 @@ https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Example-configurati
 Documentation
 ~~~~~~~~~~~~~
 
-* link:User-Documentation[Liferay
+* link:Liferay-Webservice---User-Documentation[Liferay
 Webservice - User Documentation]
-* link:Developer-documentation[Liferay
+* link:Liferay-Webservice---Developer-documentation[Liferay
 Webservice - Developer Documentation]
-* link:Administration-Documentation[Liferay
+* link:Liferay-Webservice---Administration-Documentation[Liferay
 Webservice - Administration Documentation]
 

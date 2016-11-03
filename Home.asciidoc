@@ -23,22 +23,22 @@ A list of configuration projects can be found at xref:https://github.com/Knowled
 Documentation
 ~~~~~~~~~~~~~
 
-* link:User-Documentation[LiferayWebservice - User Documentation]
-* link:Developer-documentation[LiferayWebservice - Developer documentation]
-* link:Administration-Documentation[LiferayWebservice - Administration Documentation]
-* link:Licenses[LiferayWebservice - Licenses]
+* link:Liferay-Webservice---User-Documentation[LiferayWebservice - User Documentation]
+* link:Liferay-Webservice---Developer-documentation[LiferayWebservice - Developer documentation]
+* link:Liferay-Webservice---Administration-Documentation[LiferayWebservice - Administration Documentation]
+* link:Liferay-Webservice---Licenses[LiferayWebservice - Licenses]
 
 ////
 Extra links
 ~~~~~~~~~~~
 
 * link:Liferay-Webservice[KnowledgeFinder - Liferay Webservice]
-** link:Administration-Documentation[LiferayWebservice - Administration Documentation]
-*** link:Configuration[LiferayWebservice - Configuration]
-** link:Developer-documentation[LiferayWebservice - Developer documentation]
-*** link:Get-Started[LiferayWebservice - Get Started]
-*** link:Implementing[LiferayWebservice - Implementing]
-** link:User-Documentation[LiferayWebservice - User Documentation]
+** link:Liferay-Webservice---Administration-Documentation[LiferayWebservice - Administration Documentation]
+*** link:Liferay-Webservice---Configuration[LiferayWebservice - Configuration]
+** link:Liferay-Webservice---Developer-documentation[LiferayWebservice - Developer documentation]
+*** link:Liferay-Webservice---Get-Started[LiferayWebservice - Get Started]
+*** link:Liferay-Webservice---Implementing[LiferayWebservice - Implementing]
+** link:Liferay-Webservice---User-Documentation[LiferayWebservice - User Documentation]
 * link:Frontend[KnowledgeFinder- Frontend]
 ** link:Frontend---Developer-Documentation[Frontend -Developer Documentation]
 *** link:Frontend---Get-started[Frontend - Get started]

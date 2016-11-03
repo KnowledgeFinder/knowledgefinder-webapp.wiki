@@ -81,7 +81,7 @@ used:
 ----
 
 otherwise
-see link:Get-Started#LiferayWebservice-GetStarted-buildproject[Liferay
+see link:Liferay-Webservice---Get-Started#LiferayWebservice-GetStarted-buildproject[Liferay
 Webservice - Get Started] to build frontend together with the webservice
 
 To build the theme: replace flavor with the name of the theme i.e. dlr
@@ -105,7 +105,7 @@ g. to `-Xmx512m`.
 Add auto deploy
 +++++++++++++++
 
-see link:Get-Started#LiferayWebservice-GetStarted-autodeploy[Liferay
+see link:Liferay-Webservice---Get-Started#LiferayWebservice-GetStarted-autodeploy[Liferay
 Webservice - Get Started] to build frontend portlet together with the
 webservice
 
@@ -144,7 +144,7 @@ urlNodes=get-nodes/
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1.  start Liferay Server (see
-link:Get-Started#LiferayWebservice-GetStarted-startLiferayServer[Liferay
+link:Liferay-Webservice---Get-Started#LiferayWebservice-GetStarted-startLiferayServer[Liferay
 Webservice - Get Started])
 2.  log into the portal
 3.  deploy werservice and frontend portlets, as well as the theme (see
