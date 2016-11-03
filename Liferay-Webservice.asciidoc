@@ -28,5 +28,3 @@ Webservice - Developer Documentation]
 * link:Administration-Documentation[Liferay
 Webservice - Administration Documentation]
 
-image:attachments/37499835/64192750.png[image,width=500]
-
