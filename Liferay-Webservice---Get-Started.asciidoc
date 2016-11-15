@@ -1,87 +1,65 @@
+:ifdef: env-github
+:note-caption: :information_source: 
+:warning-caption: :warning: 
+endif::[]
+
 :toc:
 :toclevels: 4
 :toc-placement!:
 
-Before starting, please make sure you already set up the general
+NOTE: Before starting, please make sure you already set up the general
 KnowledgeFinder requirements:
-https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[KnowledgeFinder - Prerequisites]
-
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[KnowledgeFinder - Prerequisites] +
 Also this webservice requires an instance of Apache Solr running with
-https://github.com/KnowledgeFinder/knowledgefinder-dataimport[KnowledgeFinder - Dataimport].
+https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki[KnowledgeFinder - Dataimport].
 
 toc::[]
 
-[[LiferayWebservice-GetStarted-Installtheprerequisites]]
-Install the prerequisites
-~~~~~~~~~~~~~~~~~~~~~~~~~
+= Get Started
 
 
+== Install the prerequisites
 
-[[LiferayWebservice-GetStarted-LiferayIDE]]
-Liferay IDE
-^^^^^^^^^^^
+=== Liferay IDE
 
 * optional: needed for having the liferay server option in eclipse
 * search in eclipse marketplace for liferay and install the Liferay IDE
 
-[[LiferayWebservice-GetStarted-Liferayv6.2CEServer(Tomcat7)]]
-Liferay v6.2 CE Server (Tomcat 7)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=== Liferay v6.2 CE Server (Tomcat 7)
 
 * Download and unzip
-http://sourceforge.net/projects/lportal/files/Liferay%20Portal/6.2.1%20GA2/liferay-portal-tomcat-6.2-ce-ga2-20140319114139101.zip/download[Liferay
-Tomcat Bundle 6.2.1 GA2] to an appropriate folder in your filesystem.
+http://sourceforge.net/projects/lportal/files/Liferay%20Portal/6.2.1%20GA2/liferay-portal-tomcat-6.2-ce-ga2-20140319114139101.zip/download[Liferay Tomcat Bundle 6.2.1 GA2] to an appropriate folder in your filesystem.
 
-[[LiferayWebservice-GetStarted-Checkout,Build,andDeploy]]
-Checkout, Build, and Deploy
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+== Checkout, Build, and Deploy
 
-[[LiferayWebservice-GetStarted-Deployproject]]
-Deploy project
-^^^^^^^^^^^^^^
+==== Checkout
+Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-webservice
 
-[[LiferayWebservice-GetStarted-Checkout]]
-Checkout
-++++++++
-
-Clone the repository at
-https://github.com/KnowledgeFinder/knowledgefinder-webservice
-
-
-To build the project another settings configuration project is needed.
-You can find a list of them at
-https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder -
-Instances]. There are also additional information to configure these
+NOTE: To build the project another settings configuration project is needed.
+You can find a list of them at https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances]. There are also additional information to configure these
 projects.
 
 The main project already includes an example project. The following
 describes how to configure the this.
 
-[[LiferayWebservice-GetStarted-Buildprojectbuildproject]]
-Build project[[LiferayWebservice-GetStarted-buildproject]]
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+==== Build project
+comment the usage of the module `de.dlr.knowledgefinderII.webapp.frontend` (only if you want to run the webservice without the frontend/visualization):
 
-comment the usage of the modul de.dlr.knowledgefinderII.webapp.frontend
-(only if you want to run the webservice without the
-frontend/visualization):
+*de.dlr.knowledgefinderII.webapp/pom.xml*
 
-*frontend* and *<module>${knowledgefinderII.path.prefix}/frontend.config.${knowledgefinderII.instance.name}</module>*
-
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 ...
 <modules>
     ...
-    <!--<module>frontend</module>
-    <module>${knowledgefinderII.path.prefix}/frontend.config.${knowledgefinderII.instance.name}</module>-->
+    <!--<module>../de.dlr.knowledgefinderII.webapp.frontend</module>-->
 </modules>
 ...
 ----
 
-and set lifray directory i.e. `/opt/liferay-portal-6.2-ga2/ `These is
-the path to your local liferay installation.
+and set lifray directory i.e. `/opt/liferay-portal-6.2-ga2/ `This is the path to your local liferay installation.
 
-*KnowledgeFinderCore/pom.xml*
+*de.dlr.knowledgefinderII/pom.xml*
 
 [source,theme:,Default;,brush:,xml;,gutter:,false]
 ----
@@ -97,20 +75,18 @@ the path to your local liferay installation.
 +
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
-cd ./KnowledgeFinderWebservice/
+cd ./de.dlr.knowledgefinderII.webapp/
 mvn clean install
 ----
 +
 If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
 g. to `-Xmx512m`.
-* Eclipse: 
+* Eclipse: 
 ** Add new Maven Run Configuration with base directory
-`${workspace_loc:/KnowledgeFinderWebservice}`, goal
-`clean install`` `to build the webservice project.
+`${workspace_loc:/de.dlr.knowledgefindeII.webapp}`, goal
+`clean install` to build the webservice project.
 
-[[LiferayWebservice-GetStarted-Addautodeployautodeploy]]
-Add auto deploy[[LiferayWebservice-GetStarted-autodeploy]]
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+==== Add auto deploy
 
 run the maven-liferay plugin
 
@@ -118,28 +94,25 @@ run the maven-liferay plugin
 +
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
-cd ./KnowledgeFinderWebservice/
+cd ./de.dlr.knowledgefinderII.webapp/
 mvn liferay:deploy
 ----
 +
-If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
-g. to `-Xmx512m`.
-* Eclipse: 
+If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g. to `-Xmx512m`.
+* Eclipse: 
 ** Add new Maven Run Configuration with base directory
 `${workspace_loc:/KnowledgeFinderWebservice}`, goal
-`liferay:deploy`` `to build the webservice project.
+`liferay:deploy` to build the webservice project.
 
-[[LiferayWebservice-GetStarted-ConfigureSolrIndex]]
-Configure Solr Index
-~~~~~~~~~~~~~~~~~~~~
+== Configure Solr Index
 
 This webservice requires a instance of Apache Sol running with
-https://github.com/KnowledgeFinder/knowledgefinder-dataimport[KnowledgeFinder
-II - Dataimport]:
+https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki/Get-started[KnowledgeFinder
+II - Solr Index]:
 
-*/webservice.config.<projectname>/src/main/resources/webservice.properties*
+*/de.dlr.knowledgefinderII.webapp.webservice.<projectname>/src/main/resources/webservice.properties*
 
-[source,theme:,Default;,brush:,bash;,gutter:,false]
+[source,bash,theme:,Default;,brush:,bash;,gutter:,false]
 ----
 ##
 ## Solr connection
@@ -152,46 +125,32 @@ II - Dataimport]:
     solr.core=solr/INSTANCE_NAME
 ----
 
-[[LiferayWebservice-GetStarted-ConfigureLiferayWebservices]]
-Configure Liferay Webservices
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+== Configure Liferay Webservices
 
-1.  Go to \{LiferayDirectory}
-2.  create file portal-ext.properties
+1.  Go to \{LiferayDirectory}
+2.  create file `portal-ext.properties`
 3.  add "auth.token.check.enabled=false" to file and save
-+
-Icon
 
-Is the auth.token.check disable really necessary?
-
+WARNING: Is the auth.token.check disable really necessary? +
 It sounds like a good feature
 https://web.liferay.com/de/community/wiki/-/wiki/Main/Authentication+Token
 and it seems like nothing breaks, when it is not disabled
 
-Icon
-
-Security in Liferay Services
+NOTE: Security in Liferay Services
 https://www.liferay.com/de/documentation/liferay-portal/6.2/development/-/ai/service-security-layers-liferay-portal-6-2-dev-guide-05-en
 
-[[LiferayWebservice-GetStarted-StartLiferayServerstartLiferayServer]]
-Start Liferay Server[[LiferayWebservice-GetStarted-startLiferayServer]]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+== Start Liferay Server
 
-[[LiferayWebservice-GetStarted-EclipsewithLiferayIDE]]
-Eclipse with Liferay IDE
-^^^^^^^^^^^^^^^^^^^^^^^^
+==== Eclipse with Liferay IDE
 
-1.  Open the Servers view
-2.  Create a new server +
-1.  select Liferay, Inc. -> Liferay v6.2 CE Server (Tomcat 7)
-2.  provide your Liferay Tomcat directory
-3.  Start the Server
+. Open the Servers view
+. Create a new server +
+. Select Liferay, Inc. -> Liferay v6.2 CE Server (Tomcat 7)
+. Provide your Liferay Tomcat directory
+. Start the Server
 
-[[LiferayWebservice-GetStarted-Commandline]]
-Commandline
-^^^^^^^^^^^
+==== Commandline
 
-see https://web.liferay.com/de/quick-start point 3
-
+To fireup Liferay portal, see https://web.liferay.com/de/quick-start point 3
 
 
