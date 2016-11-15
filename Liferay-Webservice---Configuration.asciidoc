@@ -1,13 +1,9 @@
+== Configure Roles
 
-Icon
-
-Missing:
-
+WARNING: Missing: +
 How do the role configurations relate to each other? (All roles inherit
-from default. They extent default (NOT overwrite). )
-
-Can you chain roles? How?
-
+from default. They extent default (NOT overwrite). ) +
+Can you chain roles? How? +
 Example with Includes? Why is there an empty role "anonymus"?
 
 The config files are located in src/main/resources/config.
@@ -19,7 +15,7 @@ A minimum xml for this project looks like this:
 
 *minimum XML config file*
 
-[source,theme:,Default;,brush:,java;,gutter:,false]
+[source,xml,theme:,Default;,brush:,java;,gutter:,false]
 ----
 <?xml version= "1.0" encoding='UTF-8'?>
 <!DOCTYPE document SYSTEM "config.dtd">
@@ -37,7 +33,7 @@ The structure of an xml can then look like this:
 
 *structure of an xml config file*
 
-[source,theme:,Default;,brush:,java;,gutter:,false]
+[source,xml,theme:,Default;,brush:,java;,gutter:,false]
 ----
 <?xml version= "1.0" encoding='UTF-8'?>
 <!DOCTYPE document SYSTEM "config.dtd">
@@ -74,51 +70,44 @@ In this context the list elements are separated by an comma.
 |=======================================================================
 |*Name* |meaning |*value*
 |DEFAULT_QUERY |the solr query, if no is provided by the user |a solr
-query:http://wiki.apache.org/solr/CommonQueryParameters#q
+query. http://wiki.apache.org/solr/CommonQueryParameters#q[more info]
 
 |DEFAULT_FQ |the solr filterquery, if this is not providet by the user
-|a list of solrfilterqueries:
-http://wiki.apache.org/solr/CommonQueryParameters#fq
+|a list of solrfilterqueries. http://wiki.apache.org/solr/CommonQueryParameters#fq[more info]
 
 |DEFAULT_FIELDS |the fields the user will see, if this is not provided
-by the user |a list of fields in our database:
-http://wiki.apache.org/solr/CommonQueryParameters#fl
+by the user |a list of fields in our database. http://wiki.apache.org/solr/CommonQueryParameters#fl[more info]
 
 |DEFAULT_HL_FIELDS |the fields to highlight, if this is not provided by
-the user |a list of fields in your database:
-http://wiki.apache.org/solr/CommonQueryParameters#q[http://wiki.apache.org/solr/HighlightingParameters#hl.fl]
+the user |a list of fields in your database. http://wiki.apache.org/solr/CommonQueryParameters#q[more info]
 
 |DEFAULT_SORT_FIELD |the field to sort on, if this is not provided by
-the user |a single fields in your database:
-http://wiki.apache.org/solr/CommonQueryParameters#sort
+the user |a single fields in your database. http://wiki.apache.org/solr/CommonQueryParameters#sort[more info]
 
 |DEFAULT_SORT_ORDER |the sort order, if this is not provided by the user
 |"asc" for ascending order or "desc" for descending order
 
 |DEFAULT_FACET_LIMIT |the facet limit, if this is not provided by the
-user |a number:
-https://wiki.apache.org/solr/SimpleFacetParameters#facet.limit
+user |a number. https://wiki.apache.org/solr/SimpleFacetParameters#facet.limit[more info]
 
 |APPEND_QUERY |the documents to find have to match this query and the
-query provided by the user |a solr
-query:http://wiki.apache.org/solr/CommonQueryParameters#q
+query provided by the user |a solr query. http://wiki.apache.org/solr/CommonQueryParameters#q[more info]
 
 |ALLOWED_FIELDS |the user just see the intersection set of
-the ALLOWED_FIELDS and the fields he provide(or the DEFAULT_FIELDS) |a
-list of fields in your database:
-http://wiki.apache.org/solr/CommonQueryParameters#fl
+the ALLOWED_FIELDS and the fields he provide(or the DEFAULT_FIELDS) |a
+list of fields in your database. http://wiki.apache.org/solr/CommonQueryParameters#fl[more info]
 
 |ALLOWED_FACET_FIELDS |the facet fields for the query will be the
-intersection set of the ALLOWED_FACET_FIELDS and facet fields from the
-user |a list of fields in your database:
-http://wiki.apache.org/solr/CommonQueryParameters#fl
+intersection set of the ALLOWED_FACET_FIELDS and facet fields from the
+user |a list of fields in your database. http://wiki.apache.org/solr/CommonQueryParameters#fl[more info]
+
 |=======================================================================
 
 Example config.xml
 
 *Short config presentation*
 
-[source,theme:,Default;,brush:,java;,gutter:,false]
+[source,xml,theme:,Default;,brush:,java;,gutter:,false]
 ----
 <?xml version= "1.0" encoding='UTF-8'?>
 <!DOCTYPE document SYSTEM "config.dtd">
@@ -146,13 +135,9 @@ Example config.xml
 </document>
 ----
 
-[[LiferayWebservice-Configuration-ConfigureExport]]
-Configure Export
-~~~~~~~~~~~~~~~~
+== Configure Export
 
-[[LiferayWebservice-Configuration-BibTeX]]
-BibTeX
-^^^^^^
+*BibTeX*
 
 The bibtex.xml spcifies which fields from the solr index are mapped to
 which bibtex type (e.g. artice, book, etc. for all types see
@@ -160,7 +145,7 @@ http://www.andy-roberts.net/res/writing/latex/bibentries.pdf) or tag
 (e.g. title, author, etc. For all tag see also the previous link. There
 the tags are called fields.)
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 <?xml version= "1.0" encoding='UTF-8'?>
 <!DOCTYPE bibtex SYSTEM "bibtex.dtd">
@@ -180,7 +165,4 @@ the tags are called fields.)
 </bibtex>
 ----
 
-Icon
-
-Please note: The BibTeX exporter is not able to handel arrays.
-
+WARNING: Please note: The BibTeX exporter is unable to handle arrays.
