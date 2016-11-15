@@ -57,7 +57,7 @@ comment the usage of the module `de.dlr.knowledgefinderII.webapp.frontend` (only
 ...
 ----
 
-and set lifray directory i.e. `/opt/liferay-portal-6.2-ga2/ `This is the path to your local liferay installation.
+and set the path to your local liferay installation:
 
 *de.dlr.knowledgefinderII/pom.xml*
 
@@ -65,7 +65,7 @@ and set lifray directory i.e. `/opt/liferay-portal-6.2-ga2/ `This is the path to
 ----
 ...
 <properties>
-    <knowledgefinderII.liferay.dir>/opt/liferay-portal-6.2-ga2/</knowledgefinderII.liferay.dir>
+    <knowledgefinderII.liferay.dir>/path/to/liferay/installation</knowledgefinderII.liferay.dir>
     ...
 </properties>
 ...
