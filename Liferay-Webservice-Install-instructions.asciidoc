@@ -1,0 +1,91 @@
+ifdef::env-github[]
+:note-caption: :information_source: 
+:warning-caption: :warning: 
+endif::[]
+
+= Install instructions
+. install liferay +
+e.g. by coping the liferay zip to /opt and unzip it
+. create deploy folder in liferay installation +
+`/opt/liferay-portal-6.2-ce-ga2/deploy`
+. install knowledgefinder II liferay plugins +
+e.g. by coping wars to the deploy folder +
+:exclamation: the owner of the war files should be the same who is starting
+Liferay
+. create a service configuration to start and stop liferay +
+e.g. by adapting the the example service configuration to your system
+and save it under /etc/init.d/liferay +
+the service can than be started or stoped with /etc/init.d/liferay start
+(or stop) +
+:exclamation: if the port 8080 is already in use, the tomcat in liferay
+needs to be configured +
+also note the example configuration assums that liferay should be
+started by a user named liferay
+. start liferay +
+to verify that liferay is running call
+http://SERVER_NAME:8983/solr[http://SERVER_NAME:8080] (or the port
+tomact is running on)
+. add the knowledgefinder plugin to liferay (see link:Liferay-Webservice---Developer-documentation[LiferayWebservice - Developer documentation]) +
+:exclamation: If liferay is initiated by user liferay :arrow_right: For the autodeploy
+folder in liferay to work, the owner and the group of the `.war` need to
+be chaneged to liferay as well.
+. configure Liferay to use the same roles as the plugins do: +
+.. login +
+.. go to Admin :arrow_forward: Control Panel :arrow_forward: Roles +
+.. add Regular Role
+
+NOTE: If static data (like the data source) needs to be accessed by the
+webpage, the service.xml of the tomcat needs to be modified: +
+Under Host add a Context element with the attributes docBase and path.
+"docBase" is the absolute path to the folder with the static data and
+"path" the path that is displayed in the url.
+
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false] 
+----
+<Host ...>
+    ...
+    <Context docBase="/srv/PROJECT_NAME/data" path="/data" />
+</Host>
+---- 
+See link:http://www.moreofless.co.uk/static-content-web-pages-images-tomcat-outside-war/[Serving static content from outside of WAR using Apache Tomcat] for more information.
+
+= Example of Service configuration for Debian machines
+
+*/etc/init.d/liferay*
+
+[source,bash,theme:,Default;,brush:,powershell;,gutter:,false]
+----
+#!/bin/bash
+
+# Startup script for the Tomcat server
+#
+# description: Starts and stops the Tomcat daemon.
+# processname: liferay (java)
+# pidfile: /var/run/liferay.pid
+
+
+# See how we were called.
+JAVA_7_HOME="/usr/lib/jvm/jdk1.7.0_60/"
+
+case $1
+in
+start)
+
+export JAVA_HOME=$JAVA_7_HOME
+su - liferay -c 'sh /opt/liferay-portal-6.2-ce-ga2/tomcat-7.0.42/bin/startup.sh'
+;;
+stop)
+export JAVA_HOME=$JAVA_7_HOME
+su - liferay -c 'sh /opt/liferay-portal-6.2-ce-ga2/tomcat-7.0.42/bin/shutdown.sh'
+;;
+restart)
+export JAVA_HOME=$JAVA_7_HOME
+su - liferay -c 'sh /opt/liferay-portal-6.2-ce-ga2/tomcat-7.0.42/bin/shutdown.sh'
+su - liferay -c 'sh /opt/liferay-portal-6.2-ce-ga2/tomcat-7.0.42/bin/startup.sh'
+;;
+*)
+echo "Usage: /etc/init.d/liferay start|stop|restart"
+;;
+esac
+exit 0
+----
