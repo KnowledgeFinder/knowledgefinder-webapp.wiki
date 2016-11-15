@@ -1,7 +1,11 @@
+:ifdef: env-github
+:note-caption: :information_source: 
+:warning-caption: :warning: 
+endif::[]
 
-[[LiferayWebservice-Implementing-HowtochangetheWebserviceInterface]]
-How to change the Webservice Interface
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+= Implementing
+
+== How to change the Webservice Interface
 
 The implementation of the Webservice can be find in the class
 KnowledgeFinderServiceImpl which extends the abstract class
@@ -20,41 +24,29 @@ cd ./webservice/
 mvn liferay:build-service clean install liferay:deploy
 ----
 +
-If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
-g. to `-Xmx512m`.
-* Eclipse: 
+If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g. to `-Xmx512m`.
+* Eclipse: 
 ** Add new Maven Run Configuration with base directory
 `${workspace_loc:/webservice}`, goal
-`liferay:build-service clean install liferay:deploy`` `to build again
+`liferay:build-service clean install liferay:deploy` to build again
 the webservice project.
 
-[[LiferayWebservice-Implementing-QueryPersonalizationbasedonUserRoles]]
-Query Personalization based on User Roles
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+== Query Personalization based on User Roles
 
-Icon
-
-This is not up to date!
-
-
-
-I think it can completly removed, cause of the new implementation this
-is more a configuration thing.
-
-
+WARNING: This is not up to date! +
+It could even be completly removed, due to the new implementation this is more of a configuration thing.
 
 The classes which define the peronalization of the Solr Queries ar
 implemented following the
 http://www.oodesign.com/composite-pattern.html[Composite Pattern] and
 http://www.oodesign.com/factory-pattern.html[Factory Pattern]. You can
-find it in the package
-*de.dlr.knowledgefinderII.webapp.webservice.solr.query.* Using the
+find it in the package *de.dlr.knowledgefinderII.webapp.webservice.solr.query.* Using the
 composite class you can combinate the configuration for the user roles.
 For example:
 
 *SolrQueryFactoryMaker.java*
 
-[source,theme:,Default;,brush:,java;,gutter:,false]
+[source,java,theme:,Default;,brush:,java;,gutter:,false]
 ----
 ...
 List<Role> userRoles = user.getRoles();
@@ -69,18 +61,9 @@ List<Role> userRoles = user.getRoles();
 ...
 ----
 
-[[LiferayWebservice-Implementing-Gettingtestcoverage]]
-Getting test coverage
-~~~~~~~~~~~~~~~~~~~~~
+== Getting test coverage
 
 You can create coverage reports by executing the maven goal
 "cobertura:cobertura". The reports will be written in the directory
 target/site/cobertura of the project in which you have executed the
 goal.
-
-
-
-
-
-
-
