@@ -43,9 +43,9 @@ The main project already includes an example project. The following
 describes how to configure the this.
 
 ==== Build project
-comment the usage of the module `de.dlr.knowledgefinderII.webapp.frontend` (only if you want to run the webservice without the frontend/visualization):
+comment the usage of the module `knowledgefinder-webapp/frontend` (only if you want to run the webservice without the frontend/visualization):
 
-*de.dlr.knowledgefinderII.webapp/pom.xml*
+*knowledgefinder-webapp/pom.xml*
 
 [source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
@@ -59,7 +59,7 @@ comment the usage of the module `de.dlr.knowledgefinderII.webapp.frontend` (only
 
 and set the path to your local liferay installation:
 
-*de.dlr.knowledgefinderII/pom.xml*
+*knowledgefinder-core/pom.xml*
 
 [source,theme:,Default;,brush:,xml;,gutter:,false]
 ----
@@ -75,7 +75,7 @@ and set the path to your local liferay installation:
 +
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
-cd ./de.dlr.knowledgefinderII.webapp/
+cd ./knowledgefinder-webapp/
 mvn clean install
 ----
 +
@@ -83,7 +83,7 @@ If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
 g. to `-Xmx512m`.
 * Eclipse: 
 ** Add new Maven Run Configuration with base directory
-`${workspace_loc:/de.dlr.knowledgefindeII.webapp}`, goal
+`${workspace_loc:/knowledgefinde-webapp}`, goal
 `clean install` to build the webservice project.
 
 ==== Add auto deploy
@@ -94,7 +94,7 @@ run the maven-liferay plugin
 +
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
-cd ./de.dlr.knowledgefinderII.webapp/
+cd ./knowledgefinder-webapp/
 mvn liferay:deploy
 ----
 +
@@ -110,7 +110,7 @@ This webservice requires a instance of Apache Sol running with
 https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki/Get-started[KnowledgeFinder
 II - Solr Index]:
 
-*/de.dlr.knowledgefinderII.webapp.webservice.<projectname>/src/main/resources/webservice.properties*
+*/knowledgefinder-webapp/webservice.<projectname>/src/main/resources/webservice.properties*
 
 [source,bash,theme:,Default;,brush:,bash;,gutter:,false]
 ----
@@ -148,6 +148,8 @@ https://www.liferay.com/de/documentation/liferay-portal/6.2/development/-/ai/ser
 . Select Liferay, Inc. -> Liferay v6.2 CE Server (Tomcat 7)
 . Provide your Liferay Tomcat directory
 . Start the Server
+
+NOTE: If you encounter a java.lang.OutOfMemoryError on start up, add the VM argument "-XX:MaxPermSize=256m" to the servers run configuration.
 
 ==== Commandline
 
