@@ -33,7 +33,7 @@ http://sourceforge.net/projects/lportal/files/Liferay%20Portal/6.2.1%20GA2/lifer
 == Checkout, Build, and Deploy
 
 ==== Checkout
-Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-webservice
+Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-webapp
 
 NOTE: To build the project another settings configuration project is needed.
 You can find a list of them at https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances]. There are also additional information to configure these

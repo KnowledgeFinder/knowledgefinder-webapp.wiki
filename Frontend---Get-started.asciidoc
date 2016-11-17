@@ -51,7 +51,7 @@ Deploy project
 
 
 1.  If not already done clone the repository at
-https://github.com/KnowledgeFinder/knowledgefinder-webservice[https://github.com/KnowledgeFinder/knowledgefinder-webservice]
+https://github.com/KnowledgeFinder/knowledgefinder-webapp[https://github.com/KnowledgeFinder/knowledgefinder-webapp]
 
 To build the project another settings configuration project is needed.
 For a list see
