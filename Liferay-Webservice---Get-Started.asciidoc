@@ -101,7 +101,7 @@ mvn liferay:deploy
 If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g. to `-Xmx512m`.
 * Eclipse: 
 ** Add new Maven Run Configuration with base directory
-`${workspace_loc:/KnowledgeFinderWebservice}`, goal
+`${workspace_loc:/knowledgefinder-webapp}`, goal
 `liferay:deploy` to build the webservice project.
 
 == Configure Solr Index
@@ -125,20 +125,6 @@ II - Solr Index]:
     solr.core=solr/INSTANCE_NAME
 ----
 
-== Configure Liferay Webservices
-
-1.  Go to \{LiferayDirectory}
-2.  create file `portal-ext.properties`
-3.  add "auth.token.check.enabled=false" to file and save
-
-WARNING: Is the auth.token.check disable really necessary? +
-It sounds like a good feature
-https://web.liferay.com/de/community/wiki/-/wiki/Main/Authentication+Token
-and it seems like nothing breaks, when it is not disabled
-
-NOTE: Security in Liferay Services
-https://www.liferay.com/de/documentation/liferay-portal/6.2/development/-/ai/service-security-layers-liferay-portal-6-2-dev-guide-05-en
-
 == Start Liferay Server
 
 ==== Eclipse with Liferay IDE
@@ -154,5 +140,3 @@ NOTE: If you encounter a java.lang.OutOfMemoryError on start up, add the VM argu
 ==== Commandline
 
 To fireup Liferay portal, see https://web.liferay.com/de/quick-start point 3
-
-
