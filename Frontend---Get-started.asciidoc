@@ -1,3 +1,8 @@
+:ifdef: env-github
+:note-caption: :information_source: 
+:warning-caption: :warning: 
+endif::[]
+
 :toc:
 :toclevels: 4
 :tocplacement!:
@@ -156,8 +161,12 @@ webpage
 6.  1.  select Look and Feel
 2.  select Define a specific look and feel for this page.
 3.  find and select your theme
-4.  Save the configuratio +
- +
+4.  Save the configuratio
 
-
+NOTE: If the frontend portlet is not loaded properly, try to disable the authentication token: + 
+1.  Go to \{LiferayDirectory} +
+2.  create file `portal-ext.properties` +
+3.  add "auth.token.check.enabled=false" to file and save +
+Security in Liferay Services
+https://www.liferay.com/de/documentation/liferay-portal/6.2/development/-/ai/service-security-layers-liferay-portal-6-2-dev-guide-05-en
 
