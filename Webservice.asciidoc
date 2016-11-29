@@ -3,7 +3,7 @@ https://github.com/KnowledgeFinder/knowledgefinder-core[KnowledgeFinder] provide
 webservice which reads the information contained in the
 https://github.com/KnowledgeFinder/knowledgefinder-dataimport[KnowledgeFinder - Dataimport] and supplies it in JSON format consonant with the user permissions (Roles).
 
-[[KnowledgeFinder-LiferayWebservice-Features]]
+[[KnowledgeFinder-Webservice-Features]]
 Features
 ~~~~~~~~
 
@@ -17,14 +17,11 @@ Features
 The instances for this webservice can be found at
 https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Example-configuration[KnowledgeFinder - Instances].
 
-[[KnowledgeFinder-LiferayWebservice-Documentation]]
+[[KnowledgeFinder-Webservice-Documentation]]
 Documentation
 ~~~~~~~~~~~~~
 
-* link:Liferay-Webservice---User-Documentation[Liferay
-Webservice - User Documentation]
-* link:Liferay-Webservice---Developer-documentation[Liferay
-Webservice - Developer Documentation]
-* link:Liferay-Webservice---Administration-Documentation[Liferay
-Webservice - Administration Documentation]
+* link:Webservice---User-Documentation[Webservice - User Documentation]
+* link:Webservice---Developer-documentation[Webservice - Developer Documentation]
+* link:Webservice---Administration-Documentation[Webservice - Administration Documentation]
 
