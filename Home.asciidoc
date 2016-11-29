@@ -4,7 +4,11 @@ endif::[]
 
 NOTE: The complete documentation can be found in the core project: link:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki[KnowledgeFinderCore]
 
-The Liferay Webservice for the project KnowledgeFinder provides a webservice which reads the information contained in the xref:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki#available-pages[KnowledgeFinder - Dataimport] and supplies it in JSON format with the user permissions (Roles).
+The KnowledgeFinder Webapp contains a Liferay webservice and a Liferay portlet.
+
+The Liferay webservice for the project KnowledgeFinder provides a webservice which reads the information contained in the https://github.com/KnowledgeFinder/knowledgefinder-dataimport[KnowledgeFinder Dataimport] and supplies it in JSON format with the user permissions (Roles).
+
+The Liferay portlet provides a user interface to access the webservice. It allows to search and explore the information.
 
 Features
 ~~~~~~~~
@@ -22,12 +26,12 @@ A list of configuration projects can be found at xref:https://github.com/Knowled
 
 Documentation
 ~~~~~~~~~~~~~
-link:Liferay-Webservice[LiferayWebservice]
+link:Liferay-Webservice[Liferay Webservice]
 
-* link:Liferay-Webservice---User-Documentation[LiferayWebservice - User Documentation]
-* link:Liferay-Webservice---Developer-documentation[LiferayWebservice - Developer documentation]
-* link:Liferay-Webservice---Administration-Documentation[LiferayWebservice - Administration Documentation]
-* link:Liferay-Webservice---Licenses[LiferayWebservice - Licenses]
+* link:Liferay-Webservice---User-Documentation[Liferay Webservice - User Documentation]
+* link:Liferay-Webservice---Developer-documentation[Liferay Webservice - Developer documentation]
+* link:Liferay-Webservice---Administration-Documentation[Liferay Webservice - Administration Documentation]
+* link:Liferay-Webservice---Licenses[Liferay Webservice - Licenses]
 
 link:Frontend[Frontend]
 
