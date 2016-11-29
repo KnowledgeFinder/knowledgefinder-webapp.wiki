@@ -52,7 +52,8 @@ comment the usage of the module `knowledgefinder-webapp/frontend` (only if you w
 ...
 <modules>
     ...
-    <!--<module>../de.dlr.knowledgefinderII.webapp.frontend</module>-->
+    <!--<module>frontend</module>
+    <module>${knowledgefinderII.path.prefix}knowledgefinder-config-${knowledgefinderII.instance.name}/frontend-config</module>-->
 </modules>
 ...
 ----
@@ -70,6 +71,8 @@ and set the path to your local liferay installation:
 </properties>
 ...
 ----
+
+NOTE: Instead you can also add -DknowledgefinderII.liferay.dir=/path/to/liferay/installation to your maven goal. This will overwrite the variable set in the properties.
 
 * Command line:
 +
@@ -108,9 +111,9 @@ If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g. to `-
 
 This webservice requires a instance of Apache Sol running with
 https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki/Get-started[KnowledgeFinder
-II - Solr Index]:
+II - Solr Index]. The connection information needs to be configured in the webservice.properties in your webservice configuration project. For the KnowledgeFinder example configuration it would look like this:
 
-*/knowledgefinder-webapp/webservice.<projectname>/src/main/resources/webservice.properties*
+*/knowledgefinder-config-example/webservice-config/src/main/resources/webservice.properties*
 
 [source,bash,theme:,Default;,brush:,bash;,gutter:,false]
 ----
@@ -122,7 +125,7 @@ II - Solr Index]:
     solr.port=8983
     # solr.username=username
     # solr.password =password
-    solr.core=solr/INSTANCE_NAME
+    solr.core=solr/example
 ----
 
 == Start Liferay Server
