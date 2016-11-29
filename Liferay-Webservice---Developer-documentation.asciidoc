@@ -1,7 +1,0 @@
-:ifdef: env-github
-:note-caption: :information_source: 
-:warning-caption: :warning: 
-endif::[]
-
-* link:Liferay-Webservice---Get-Started[Get Started]
-* link:Liferay-Webservice---Implementing[Implementation]

@@ -1,0 +1,7 @@
+:ifdef: env-github
+:note-caption: :information_source: 
+:warning-caption: :warning: 
+endif::[]
+
+* link:Webservice---Get-Started[Get Started]
+* link:Webservice---Implementing[Implementation]
