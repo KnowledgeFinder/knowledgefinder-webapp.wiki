@@ -1,2 +1,0 @@
-* link:Liferay-Webservice-Install-instructions[Liferay Webservice Install instructions]
-* link:Liferay-Webservice---Configuration[Liferay Webservice Configuration]
