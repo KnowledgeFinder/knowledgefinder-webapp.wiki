@@ -5,3 +5,4 @@ endif::[]
 
 * link:Webservice-Get-Started[Get Started]
 * link:Webservice-Implementing[Implementation]
+* link:Webservice-Testing[Testing]
