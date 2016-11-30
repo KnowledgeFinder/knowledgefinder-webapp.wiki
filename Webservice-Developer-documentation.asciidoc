@@ -3,5 +3,5 @@
 :warning-caption: :warning: 
 endif::[]
 
-* link:Webservice---Get-Started[Get Started]
-* link:Webservice---Implementing[Implementation]
+* link:Webservice-Get-Started[Get Started]
+* link:Webservice-Implementing[Implementation]
