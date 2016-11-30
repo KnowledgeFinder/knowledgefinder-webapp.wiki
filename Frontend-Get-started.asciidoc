@@ -6,12 +6,11 @@ endif::[]
 :toc:
 :toclevels: 4
 :tocplacement!:
-Before starting, please make sure you already set up the general
+NOTE: Before starting, please make sure you already set up the general
 KnowledgeFinder requirements:
 https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[KnowledgeFinder- Prerequisites]
-
 Also this portlet requires a instance of
-link:Liferay-Webservice[KnowledgeFinder - Liferay Webservice] running on the same machine.
+link:Webservice[KnowledgeFinder - Webservice] running on the same machine.
 
 toc::[]
 
@@ -60,8 +59,8 @@ https://github.com/KnowledgeFinder/knowledgefinder-webapp[https://github.com/Kno
 
 To build the project another settings configuration project is needed.
 For a list see
-link:Instances[KnowledgeFinder -
-Instances]
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder -
+Instances]. Here the https://github.com/KnowledgeFinder/knowledgefinder-config-example[example configuration project] is used.
 
 On this site the already included example configuration is used to
 describe the configuration
