@@ -15,13 +15,13 @@ Features
 ** Field (attribute)-level accessibility
 
 The instances for this webservice can be found at
-https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Example-configuration[KnowledgeFinder - Instances].
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances].
 
 [[KnowledgeFinder-Webservice-Documentation]]
 Documentation
 ~~~~~~~~~~~~~
 
-* link:Webservice---User-Documentation[Webservice - User Documentation]
-* link:Webservice---Developer-documentation[Webservice - Developer Documentation]
-* link:Webservice---Administration-Documentation[Webservice - Administration Documentation]
+* link:Webservice-User-Documentation[Webservice - User Documentation]
+* link:Webservice-Developer-documentation[Webservice - Developer Documentation]
+* link:Webservice-Administration-Documentation[Webservice - Administration Documentation]
 
