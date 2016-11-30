@@ -51,9 +51,6 @@ Deploy project
 [[Frontend-Getstarted-Checkoutparent-parentprojectifnotalreadydone]]
 ==== Checkout  parent project (if not already done)
 
-
-
-
 1.  If not already done clone the repository at
 https://github.com/KnowledgeFinder/knowledgefinder-webapp[https://github.com/KnowledgeFinder/knowledgefinder-webapp]
 
@@ -62,9 +59,6 @@ For a list see
 https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder -
 Instances]. Here the https://github.com/KnowledgeFinder/knowledgefinder-config-example[example configuration project] is used.
 
-On this site the already included example configuration is used to
-describe the configuration
-
 [[Frontend-Getstarted-Buildproject]]
 Build project
 +++++++++++++
@@ -72,7 +66,7 @@ Build project
 Make sure the the modul frontend is
 used:
 
-*KnowledgeFinderWebservice/pom.xml*
+*knowledgefinder-webservice/pom.xml*
 
 [source,theme:,Default;,brush:,xml;,gutter:,false]
 ----
@@ -80,56 +74,31 @@ used:
 <modules>
     ...
     <module>frontend</module>
+    <module>${knowledgefinderII.path.prefix}knowledgefinder-config-${knowledgefinderII.instance.name}/frontend-config</module>
+</modules>
 </modules>
 ...
 ----
 
 otherwise
-see link:Liferay-Webservice---Get-Started#LiferayWebservice-GetStarted-buildproject[Liferay
-Webservice - Get Started] to build frontend together with the webservice
-
-To build the theme: replace flavor with the name of the theme i.e. dlr
-
-* Command line:
-+
-[source,theme:,Default;,brush:,powershell;,gutter:,false]
-----
-cd ./de.dlr.knowledgefinderII.webapp.theme.<flavor>/
-mvn clean install
-----
-+
-If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
-g. to `-Xmx512m`.
-* Eclipse: 
-** Add new Maven Run Configuration with base directory
-`${workspace_loc:/de.dlr.knowledgefinderII.webapp.theme.<flavor>}`, goal
-`clean install`` `to build the webservice project.
+see link:Webservice-Get-Started#checkout-build-and-deploy[Webservice - Get Started] to build frontend together with the webservice.
 
 [[Frontend-Getstarted-Addautodeploy]]
 Add auto deploy
 +++++++++++++++
 
-see link:Liferay-Webservice---Get-Started#LiferayWebservice-GetStarted-autodeploy[Liferay
-Webservice - Get Started] to build frontend portlet together with the
-webservice
-
-To build theme see at the Theme site.
-
+See link:Webservice-Get-Started#add-auto-deploy[Webservice - Get Started] to build frontend portlet together with the
+webservice.
 
 [[Frontend-Getstarted-ConfigureWebservice]]
 Configure Webservice
 ~~~~~~~~~~~~~~~~~~~~
 
 This portlet requires a instance of
-link:Liferay-Webservice[KnowledgeFinder
-II - Liferay Webservice] running on the same machine or the server have
+link:Webservice[knowledgefinder-webservice] running on the same machine or the server have
 to set headers needed for __Cross-origin resource sharing__. 
 
-
-
 http://www.w3.org/TR/XMLHttpRequest/ https://www.w3.org/TR/cors/
-
-
 
 *src/main/resources/server.properties*
 
