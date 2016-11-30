@@ -1,2 +1,2 @@
 * link:Webservice-Install-instructions[Webservice Install instructions]
-* link:Webservice---Configuration[Webservice Configuration]
+* link:Webservice-Configuration[Webservice Configuration]
