@@ -35,23 +35,16 @@ manager
 Install Node.js project dependencies:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-invoke the command `npm install` on the file `package.json`, located in *KnowledgeFinderWebservice/frontend*
-
-package.json contains all necessary modules needed in this project and
-the above command will install all the listed modules.
+To install all necessary modules needed in this project invoke the command `npm install` on the file `package.json`, located in knowledgefinder-webapp/frontend.
 
 [[Frontend-Getstarted-Checkout,Build,andDeploy]]
 Checkout, Build, and Deploy
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-[[Frontend-Getstarted-Deployproject]]
-Deploy project
-^^^^^^^^^^^^^^
-
 [[Frontend-Getstarted-Checkoutparent-parentprojectifnotalreadydone]]
-==== Checkout  parent project (if not already done)
+==== Checkout
 
-1.  If not already done clone the repository at
+If not already done clone the repository at
 https://github.com/KnowledgeFinder/knowledgefinder-webapp[https://github.com/KnowledgeFinder/knowledgefinder-webapp]
 
 To build the project another settings configuration project is needed.
@@ -63,8 +56,7 @@ Instances]. Here the https://github.com/KnowledgeFinder/knowledgefinder-config-e
 Build project
 +++++++++++++
 
-Make sure the the modul frontend is
-used:
+Make sure the the modul frontend is used:
 
 *knowledgefinder-webservice/pom.xml*
 
@@ -96,40 +88,20 @@ Configure Webservice
 
 This portlet requires a instance of
 link:Webservice[knowledgefinder-webservice] running on the same machine or the server have
-to set headers needed for __Cross-origin resource sharing__. 
+to set headers needed for 
+http://www.w3.org/TR/XMLHttpRequest/ https://www.w3.org/TR/cors/[__Cross-origin resource sharing__]. 
 
-http://www.w3.org/TR/XMLHttpRequest/ https://www.w3.org/TR/cors/
-
-*src/main/resources/server.properties*
-
-*frontend.config.example/src/main/resources/server.properties*
-
-[source,theme:,Default;,brush:,bash;,gutter:,false]
-----
-host=http://localhost:8080
-url=/api/jsonws/KnowledgeFinderWebservice.knowledgefinder/
-urlDocuments=get-documents/
-urlNodes=get-nodes/
-----
+The connection to the webservice is defiend in src/main/resources/server.properties in the configuration project. For further information see the https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki#frontend-configuration[example configuration project].
 
 [[Frontend-Getstarted-InstallPortletsandTheme]]
-*Install Portlets and Theme*
+*Install Portlet in Liferay*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1.  start Liferay Server (see
-link:Liferay-Webservice---Get-Started#LiferayWebservice-GetStarted-startLiferayServer[Liferay
-Webservice - Get Started])
+link:Webservice-Get-Started#start-liferay-server[Webservice - Get Started])
 2.  log into the portal
-3.  deploy werservice and frontend portlets, as well as the theme (see
-auto deploy)
-4.  add the application to the site. See
-http://www.liferaysavvy.com/2014/06/install-portlet-applications-in-liferay.html
-5.  click edit page button and in the top left hand section of the
-webpage
-6.  1.  select Look and Feel
-2.  select Define a specific look and feel for this page.
-3.  find and select your theme
-4.  Save the configuratio
+3.  deploy webservice and frontend portlets (see link:Frontend-Get-started#add-auto-deploy[auto deploy])
+4.  add the application to the site. See http://www.liferaysavvy.com/2014/06/install-portlet-applications-in-liferay.html
 
 NOTE: If the frontend portlet is not loaded properly, try to disable the authentication token: + 
 1.  Go to \{LiferayDirectory} +
@@ -137,4 +109,3 @@ NOTE: If the frontend portlet is not loaded properly, try to disable the authent
 3.  add "auth.token.check.enabled=false" to file and save +
 Security in Liferay Services
 https://www.liferay.com/de/documentation/liferay-portal/6.2/development/-/ai/service-security-layers-liferay-portal-6-2-dev-guide-05-en
-
