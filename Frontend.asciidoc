@@ -1,8 +1,6 @@
-The Visualization the project
-https://github.com/KnowledgeFinder/knowledgefinder-core[KnowledgeFinder] provides a
-Liferay portlet which shows the information obtained
-using link:Liferay-Webservice[KnowledgeFinder
-II - Liferay Webservice] in a metadata-Graph.
+The project
+https://github.com/KnowledgeFinder/knowledgefinder-core[KnowledgeFinder] contains a
+Liferay portlet to provide an user interface to the KnowledgeFinder backend.
 
 [[KnowledgeFinder-Frontend-Features]]
 Features
@@ -21,14 +19,14 @@ Features
 * Details pop-up
 ** Text highlighting
 
-For a list of visualisation instances see https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder Instances]
+For a list of configuration instances see https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder Instances].
 
 [[KnowledgeFinder-Frontend-Documentation]]
 Documentation
 ~~~~~~~~~~~~~
 
-* link:Frontend---User-Documentation[User Documentation]
-* link:Frontend---Developer-Documentation[Developer Documentation]
-* link:Frontend---Administration-Documentation[Administration Documentation]
-* link:Liferay-Webservice---Licenses[Licenses]
+* link:Frontend-User-Documentation[User Documentation]
+* link:Frontend-Developer-Documentation[Developer Documentation]
+* link:Frontend-Administration-Documentation[Administration Documentation]
+* link:Licenses[Licenses]
 
