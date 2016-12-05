@@ -20,7 +20,7 @@ Install the prerequisites
 
 
 
-You need to be able to install and run commands via node.js and npm.
+To be able to test the frontend javascript code and compile LESS to CSS, you need to install modules and run commands via node.js and npm.
 This can be done with:
 
 * Eclipse extension: +
@@ -35,7 +35,7 @@ manager
 Install Node.js project dependencies:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-To install all necessary modules needed in this project invoke the command `npm install` on the file `package.json`, located in knowledgefinder-webapp/frontend.
+To install all necessary modules needed in this project invoke the command `npm install` on the file `package.json`, located in knowledgefinder-webapp/frontend. The modules used for link:Frontend-Testing[testing] and compiling the link:Frontend-Styling[styles] can be found in the coresponding documentations.
 
 [[Frontend-Getstarted-Checkout,Build,andDeploy]]
 Checkout, Build, and Deploy
