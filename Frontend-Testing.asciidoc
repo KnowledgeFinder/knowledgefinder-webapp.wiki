@@ -1,3 +1,5 @@
+For testing we use the following modules: http://chaijs.com/[chai], http://karma-runner.github.io[karma], http://mochajs.org/[mocha] and http://sinonjs.org/[sinon].
+The test are run via http://gruntjs.com/[grunt].
 
 [[Frontend-Testing-WriteUnittests]]
 Write Unit tests
