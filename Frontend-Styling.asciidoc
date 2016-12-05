@@ -1,7 +1,8 @@
-
 [[Frontend-Styling-CompileLess]]
 Compile Less
 ~~~~~~~~~~~~
+
+For compiling Less the node modules https://github.com/less/less.js[less] is used. The compiling process is started via http://gruntjs.com/[grunt].
 
 In a console execute one of the grunt jops with
 
