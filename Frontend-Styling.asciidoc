@@ -19,9 +19,6 @@ If no jop name is provided, the default jop is executed.
 |default |will compile the less files to minified CSS files
 |==========================================================
 
-....
-
-....
 
 
 
