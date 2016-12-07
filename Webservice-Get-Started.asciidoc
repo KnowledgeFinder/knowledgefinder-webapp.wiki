@@ -86,7 +86,7 @@ If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
 g. to `-Xmx512m`.
 * Eclipse: 
 ** Add new Maven Run Configuration with base directory
-`${workspace_loc:/knowledgefinde-webapp}`, goal
+`${workspace_loc:/knowledgefinder-webapp}`, goal
 `clean install` to build the webservice project.
 
 ==== Add auto deploy
