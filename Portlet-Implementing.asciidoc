@@ -1,6 +1,6 @@
 == JS Libraries
 
-The following javascript libraries are used in the frontend:
+The following javascript libraries are used in the portlet:
 
 * https://d3js.org/[D3.js]
 * https://github.com/d3/d3-queue[d3-queue]
