@@ -35,7 +35,7 @@ manager
 Install Node.js project dependencies:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-To install all necessary modules needed in this project invoke the command `npm install` on the file `package.json`, located in knowledgefinder-webapp/frontend. The modules used for link:Frontend-Testing[testing] and compiling the link:Frontend-Styling[styles] can be found in the coresponding documentations.
+To install all necessary modules needed in this project invoke the command `npm install` on the file `package.json`, located in knowledgefinder-webapp/portlet. The modules used for link:Portlet-Testing[testing] and compiling the link:Portlet-Styling[styles] can be found in the coresponding documentations.
 
 [[Frontend-Getstarted-Checkout,Build,andDeploy]]
 Checkout, Build, and Deploy
@@ -56,7 +56,7 @@ Instances]. Here the https://github.com/KnowledgeFinder/knowledgefinder-config-e
 Build project
 +++++++++++++
 
-Make sure the the modul frontend is used:
+Make sure the the modul portlet is used:
 
 *knowledgefinder-webservice/pom.xml*
 
@@ -65,21 +65,21 @@ Make sure the the modul frontend is used:
 ...
 <modules>
     ...
-    <module>frontend</module>
-    <module>${knowledgefinderII.path.prefix}knowledgefinder-config-${knowledgefinderII.instance.name}/frontend-config</module>
+    <module>portlet</module>
+    <module>${knowledgefinderII.path.prefix}knowledgefinder-config-${knowledgefinderII.instance.name}/portlet-config</module>
 </modules>
 </modules>
 ...
 ----
 
 otherwise
-see link:Webservice-Get-Started#checkout-build-and-deploy[Webservice - Get Started] to build frontend together with the webservice.
+see link:Webservice-Get-Started#checkout-build-and-deploy[Webservice - Get Started] to build the portlet together with the webservice.
 
 [[Frontend-Getstarted-Addautodeploy]]
 Add auto deploy
 +++++++++++++++
 
-See link:Webservice-Get-Started#add-auto-deploy[Webservice - Get Started] to build frontend portlet together with the
+See link:Webservice-Get-Started#add-auto-deploy[Webservice - Get Started] to build the portlet together with the
 webservice.
 
 [[Frontend-Getstarted-ConfigureWebservice]]
@@ -91,7 +91,7 @@ link:Webservice[knowledgefinder-webservice] running on the same machine or the s
 to set headers needed for 
 http://www.w3.org/TR/XMLHttpRequest/ https://www.w3.org/TR/cors/[__Cross-origin resource sharing__]. 
 
-The connection to the webservice is defiend in src/main/resources/server.properties in the configuration project. For further information see the https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki#frontend-configuration[example configuration project].
+The connection to the webservice is defiend in src/main/resources/server.properties in the configuration project. For further information see the https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki#portlet-configuration[example configuration project].
 
 [[Frontend-Getstarted-InstallPortletsandTheme]]
 *Install Portlet in Liferay*
@@ -100,10 +100,10 @@ The connection to the webservice is defiend in src/main/resources/server.propert
 1.  start Liferay Server (see
 link:Webservice-Get-Started#start-liferay-server[Webservice - Get Started])
 2.  log into the portal
-3.  deploy webservice and frontend portlets (see link:Frontend-Get-started#add-auto-deploy[auto deploy])
+3.  deploy webservice and portlet (see link:Portlet-Get-started#add-auto-deploy[auto deploy])
 4.  add the application to the site. See http://www.liferaysavvy.com/2014/06/install-portlet-applications-in-liferay.html
 
-NOTE: If the frontend portlet is not loaded properly, try to disable the authentication token: + 
+NOTE: If the portlet is not loaded properly, try to disable the authentication token: + 
 1.  Go to \{LiferayDirectory} +
 2.  create file `portal-ext.properties` +
 3.  add "auth.token.check.enabled=false" to file and save +
