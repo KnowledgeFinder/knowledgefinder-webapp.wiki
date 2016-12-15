@@ -32,10 +32,10 @@ link:Webservice[Webservice]
 * link:Webservice-Developer-documentation[Webservice - Developer documentation]
 * link:Webservice-Administration-Documentation[Webservice - Administration Documentation]
 
-link:Frontend[Frontend]
+link:Portlet[Portlet]
 
-* link:Frontend-User-Documentation[Frontend - User Documentation]
-* link:Frontend-Developer-documentation[Frontend - Developer documentation]
-* link:Frontend-Administration-Documentation[Frontend - Administration Documentation]
+* link:Portlet-User-Documentation[Portlet - User Documentation]
+* link:Portlet-Developer-documentation[Portlet - Developer documentation]
+* link:Portlet-Administration-Documentation[Portlet - Administration Documentation]
 
 link:Licenses[Licenses]
