@@ -25,8 +25,8 @@ For a list of configuration instances see https://github.com/KnowledgeFinder/kno
 Documentation
 ~~~~~~~~~~~~~
 
-* link:Frontend-User-Documentation[User Documentation]
-* link:Frontend-Developer-Documentation[Developer Documentation]
-* link:Frontend-Administration-Documentation[Administration Documentation]
+* link:Portlet-User-Documentation[User Documentation]
+* link:Portlet-Developer-Documentation[Developer Documentation]
+* link:Portlet-Administration-Documentation[Administration Documentation]
 * link:Licenses[Licenses]
 
