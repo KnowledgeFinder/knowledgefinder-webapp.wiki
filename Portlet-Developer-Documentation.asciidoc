@@ -1,5 +1,5 @@
-link:Portlet-Get-started[Portlet - Get started]
+* link:Portlet-Get-started[Get started]
 
-link:Portlet-Styling[Portlet - Styling]
+* link:Portlet-Styling[Styling]
 
-link:Portlet-Testing[Portlet - Testing]
+* link:Portlet-Testing[Testing]
