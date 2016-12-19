@@ -114,6 +114,14 @@ To search for traffic, if unsure about spelling:
 trafic~
 ----
 
+=== Search over specific fields
+Add "field:" before the search term to only search this field.
+
+To search for specific author:
+----
+author:Tolkin
+----
+
 [[navigation]]
 == Navigation
 [<<actions, Actions>>] [<<interactions, Interactions>>]
