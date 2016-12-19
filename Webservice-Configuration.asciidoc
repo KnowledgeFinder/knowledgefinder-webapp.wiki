@@ -98,7 +98,7 @@ user |a number. https://wiki.apache.org/solr/SimpleFacetParameters#facet.limit[m
 |APPEND_QUERY |the documents to find have to match this query and the
 query provided by the user |a solr query. http://wiki.apache.org/solr/CommonQueryParameters#q[more info]
 
-|ALLOWED_FIELDS |the solr fields which are returned to answer a query |a
+|ALLOWED_FIELDS |the solr fields which are returned in the response |a
 list of fields in your database. http://wiki.apache.org/solr/CommonQueryParameters#fl[more info]
 
 |ALLOWED_FACET_FIELDS |the solr fields which can be used to build facet filter |a list of fields in your database. http://wiki.apache.org/solr/CommonQueryParameters#fl[more info]
