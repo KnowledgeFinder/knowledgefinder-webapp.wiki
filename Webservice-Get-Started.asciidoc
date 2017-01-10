@@ -110,7 +110,7 @@ If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g. to `-
 == Configure Solr Index
 
 This webservice requires a instance of Apache Sol running with
-https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki/Get-started[KnowledgeFinder
+https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki/Setup[KnowledgeFinder
 II - Solr Index]. The connection information needs to be configured in the webservice.properties in your webservice configuration project. For an example configuration see the https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki/Home#webservice-configuration[documentation] of the KnowledgeFinder example project.
 
 == Start Liferay Server
