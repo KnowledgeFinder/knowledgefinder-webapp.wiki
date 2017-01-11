@@ -3,6 +3,8 @@
 :warning-caption: :warning: 
 endif::[]
 
-* link:Webservice-Get-Started[Get Started]
+
+* link:Setup[Setup]
+* link:Webservice-Build-Project[Build Project]
 * link:Webservice-Implementing[Implementation]
 * link:Webservice-Testing[Testing]
