@@ -6,11 +6,12 @@ toc::[]
 
 = Install Instructions
 
-See link:Webservice-Install-instructions[Webservice Setup]
+See link:Setup[Setup]
 
-= Webservice Configuration
+= Configuration
 
-See link:Webservice-Configuration[Webservice Configuration]
+* link:Webservice-Configuration[Webservice Configuration]
+* link:Portlet-Configuration[Portlet Configuration]
 
 = Service Configuration Scripts
 == Example for init.d
