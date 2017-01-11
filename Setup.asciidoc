@@ -55,7 +55,7 @@ To verify that liferay is running call http://SERVER_NAME:8080[http://SERVER_NAM
 
 == Install Liferay Plugins
 
-The compiled knowledgefinder .war files need to be copied to the liferays deploy folder. See link:Webservice-Build-Project[Webservice - Build Project] for the build documentation.
+The compiled knowledgefinder .war files need to be copied to the liferays deploy folder. See link:Webservice-Build-Project[Webservice - Build Project] and link:Portlet-Build-Project[Portlet- Build Project] for the build documentations.
 
 NOTE: On a server for the autodeploy to work, the owner and the group of the `.war` files need to
 be the same as ones running liferay
