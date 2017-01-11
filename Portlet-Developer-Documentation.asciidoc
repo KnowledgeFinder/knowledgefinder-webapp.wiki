@@ -1,4 +1,5 @@
-* link:Portlet-Get-started[Get started]
+* link:Setup[Setup]
+* link:Portlet-Build-Project[Build Project]
 
 * link:Portlet-Styling[Styling]
 
