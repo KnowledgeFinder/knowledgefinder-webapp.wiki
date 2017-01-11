@@ -92,20 +92,3 @@ to set headers needed for
 http://www.w3.org/TR/XMLHttpRequest/ https://www.w3.org/TR/cors/[__Cross-origin resource sharing__]. 
 
 The connection to the webservice is defiend in src/main/resources/server.properties in the configuration project. For further information see the https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki#portlet-configuration[example configuration project].
-
-[[Frontend-Getstarted-InstallPortletsandTheme]]
-*Install Portlet in Liferay*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-1.  start Liferay Server (see
-link:Webservice-Get-Started#start-liferay-server[Webservice - Get Started])
-2.  log into the portal
-3.  deploy webservice and portlet (see link:Portlet-Get-started#add-auto-deploy[auto deploy])
-4.  add the application to the site. See http://www.liferaysavvy.com/2014/06/install-portlet-applications-in-liferay.html
-
-NOTE: If the portlet is not loaded properly, try to disable the authentication token: + 
-1.  Go to \{LiferayDirectory} +
-2.  create file `portal-ext.properties` +
-3.  add "auth.token.check.enabled=false" to file and save +
-Security in Liferay Services
-https://www.liferay.com/de/documentation/liferay-portal/6.2/development/-/ai/service-security-layers-liferay-portal-6-2-dev-guide-05-en
