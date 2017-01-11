@@ -1,7 +1,0 @@
-== Liferay installation
-
-The instructions to install Liferay is provided in https://github.com/KnowledgeFinder/knowledgefinder-webapp/wiki/Administration-Documentation[Liferay Webservice - Administration Documentation]
-
-== Portlet - Configuration
-
-see link:Portlet-Configuration[Configuration]
