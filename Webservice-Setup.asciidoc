@@ -16,16 +16,16 @@ https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki[KnowledgeFind
 toc::[]
 
 = Install the prerequisites
+== Liferay v6.2 CE Server (Tomcat 7)
 
-= Install instructions
-. install liferay +
-e.g. by coping the liferay zip to /opt and unzip it
-. create deploy folder in liferay installation +
-`/opt/liferay-portal-6.2-ce-ga2/deploy`
-. install knowledgefinder II liferay plugins +
-e.g. by coping wars to the deploy folder +
-:exclamation: the owner of the war files should be the same who is starting
-Liferay
+* Download and unzip
+http://sourceforge.net/projects/lportal/files/Liferay%20Portal/6.2.1%20GA2/liferay-portal-tomcat-6.2-ce-ga2-20140319114139101.zip/download[Liferay Tomcat Bundle 6.2.1 GA2] to an appropriate folder in your filesystem.
+* Create deploy folder in liferay installation +
+`{installation_folder}/liferay-portal-6.2-ce-ga2/deploy`
+
+= Prepare Liferay
+== Startup Liferay
+
 . create a service configuration to start and stop liferay +
 e.g. by adapting the the example service configuration to your system
 and save it under /etc/init.d/liferay +
@@ -39,6 +39,9 @@ started by a user named liferay
 to verify that liferay is running call
 http://SERVER_NAME:8983/solr[http://SERVER_NAME:8080] (or the port
 tomact is running on)
+
+== Install Liferay Plugins
+
 . add the knowledgefinder plugin to liferay (see link:Webservice-Developer-Documentation[Webservice - Developer Documentation]) +
 :exclamation: If liferay is initiated by user liferay :arrow_right: For the autodeploy
 folder in liferay to work, the owner and the group of the `.war` need to
