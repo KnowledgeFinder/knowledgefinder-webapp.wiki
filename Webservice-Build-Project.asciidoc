@@ -99,23 +99,3 @@ If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g. to `-
 ** Add new Maven Run Configuration with base directory
 `${workspace_loc:/knowledgefinder-webapp}`, goal
 `liferay:deploy` to build the webservice project.
-
-= Liferay Server for Development
-== Eclipse with Liferay IDE
-=== Install Liferay IDE
-
-* optional: needed for having the liferay server option in eclipse
-* search in eclipse marketplace for liferay and install the Liferay IDE
-
-=== Setup Server
-. Open the Servers view
-. Create a new server +
-. Select Liferay, Inc. -> Liferay v6.2 CE Server (Tomcat 7)
-. Provide your Liferay Tomcat directory
-. Start the Server
-
-NOTE: If you encounter a java.lang.OutOfMemoryError on start up, add the VM argument "-XX:MaxPermSize=256m" to the servers run configuration.
-
-== Commandline
-
-To fireup Liferay portal, see https://web.liferay.com/de/quick-start point 3
