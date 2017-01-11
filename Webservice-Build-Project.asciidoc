@@ -12,14 +12,14 @@ https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[Knowl
 Also this webservice requires an instance of Apache Solr running with
 https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki[KnowledgeFinder - Dataimport].
 
+NOTE: To build the project, another configuration project is needed, e.g. the https://github.com/KnowledgeFinder/knowledgefinder-config-example[KnowledgeFinder example configuration]. In the following the example configuration project is used to illustrate the set up. 
+A list of configuration projects can be found at
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances].
+
 toc::[]
 
 = Clone
 Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-webapp
-
-NOTE: To build the project, another configuration project is needed, e.g. the https://github.com/KnowledgeFinder/knowledgefinder-config-example[KnowledgeFinder example configuration]. In the following the example configuration project is used to illustrate the set up. 
-A list of configuration projects can be found at
-https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances].
 
 = Build
 
