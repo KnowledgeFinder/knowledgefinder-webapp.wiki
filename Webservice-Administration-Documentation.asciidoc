@@ -15,6 +15,10 @@ See link:Webservice-Configuration[Webservice Configuration]
 = Service Configuration Scripts
 == Example for init.d
 
+Adapt the following service configuration to your system and save it under /etc/init.d/liferay.
+
+The example configuration assums that liferay is started by a user named liferay.
+
 */etc/init.d/liferay*
 
 [source,bash,theme:,Default;,brush:,powershell;,gutter:,false]
