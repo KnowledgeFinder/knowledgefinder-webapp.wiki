@@ -55,16 +55,22 @@ To verify that liferay is running call http://SERVER_NAME:8080[http://SERVER_NAM
 
 == Install Liferay Plugins
 
-. add the knowledgefinder plugin to liferay (see link:Webservice-Developer-Documentation[Webservice - Developer Documentation]) +
-:exclamation: If liferay is initiated by user liferay :arrow_right: For the autodeploy
-folder in liferay to work, the owner and the group of the `.war` need to
-be chaneged to liferay as well.
-. configure Liferay to use the same roles as the plugins do: +
-.. login +
-.. go to Admin :arrow_forward: Control Panel :arrow_forward: Roles +
-.. add Regular Role
+The compiled knowledgefinder .war files need to be copied to the liferays deploy folder. See link:Webservice-Build-Project[Webservice - Build Project] for the build documentation.
 
-NOTE: If static data (like the data source) needs to be accessed by the
+NOTE: On a server for the autodeploy to work, the owner and the group of the `.war` files need to
+be the same as ones running liferay
+
+== Liferay Configuration
+=== Roles
+
+Configure Liferay to use the same roles as the plugins:
+* login
+* go to Admin --> Control Panel --> Roles
+* add Regular Role
+
+=== Access static data
+
+If static data (like the data source) needs to be accessed by the
 webpage, the service.xml of the tomcat needs to be modified: +
 Under Host add a Context element with the attributes docBase and path.
 "docBase" is the absolute path to the folder with the static data and
