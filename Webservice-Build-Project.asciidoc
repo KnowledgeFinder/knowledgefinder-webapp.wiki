@@ -7,8 +7,7 @@ endif::[]
 :toclevels: 4
 :toc-placement!:
 
-NOTE: Before starting, please make sure you already set up the general
-KnowledgeFinder requirements:
+NOTE: Before starting, please make sure you already set up the KnowledgeFinder requirements:
 https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[KnowledgeFinder - Prerequisites] +
 Also this webservice requires an instance of Apache Solr running with
 https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki[KnowledgeFinder - Dataimport].
