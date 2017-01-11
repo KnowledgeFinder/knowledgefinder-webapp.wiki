@@ -14,35 +14,19 @@ https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki[KnowledgeFind
 
 toc::[]
 
-= Get Started
+= Build Project
 
-
-== Install the prerequisites
-
-=== Liferay IDE
-
-* optional: needed for having the liferay server option in eclipse
-* search in eclipse marketplace for liferay and install the Liferay IDE
-
-=== Liferay v6.2 CE Server (Tomcat 7)
-
-* Download and unzip
-http://sourceforge.net/projects/lportal/files/Liferay%20Portal/6.2.1%20GA2/liferay-portal-tomcat-6.2-ce-ga2-20140319114139101.zip/download[Liferay Tomcat Bundle 6.2.1 GA2] to an appropriate folder in your filesystem.
-
-== Checkout, Build, and Deploy
-
-==== Checkout
+== Clone
 Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-webapp
 
-NOTE: To build the project another settings configuration project is needed.
-You can find a list of them at https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances]. There are also additional information to configure these
-projects.
+NOTE: To build the project, another configuration project is needed, e.g. the https://github.com/KnowledgeFinder/knowledgefinder-config-example[KnowledgeFinder example configuration]. In the following the example configuration project is used to illustrate the set up. 
+A list of configuration projects can be found at
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances].
 
-The main project already includes an example project. The following
-describes how to configure the this.
+== Build
 
-==== Build project
-comment the usage of the module `knowledgefinder-webapp/portlet` (only if you want to run the webservice without the portlet/visualization):
+=== Deactivate Portlet (optional)
+Comment the usage of the module `knowledgefinder-webapp/portlet` (only if you want to run the webservice without the portlet/visualization):
 
 *knowledgefinder-webapp/pom.xml*
 
@@ -57,7 +41,9 @@ comment the usage of the module `knowledgefinder-webapp/portlet` (only if you wa
 ...
 ----
 
-and set the path to your local liferay installation:
+=== Configurations
+
+Set the path to your local liferay installation:
 
 *knowledgefinder-core/pom.xml*
 
@@ -72,6 +58,14 @@ and set the path to your local liferay installation:
 ----
 
 NOTE: Instead you can also add -DknowledgefinderII.liferay.dir=/path/to/liferay/installation to your maven goal. This will overwrite the variable set in the properties.
+
+==== Solr
+
+This webservice requires a instance of Apache Sol running with
+https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki/Setup[KnowledgeFinder
+II - Solr Index]. The connection information needs to be configured in the webservice.properties in your webservice configuration project. For an example configuration see the https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki/Home#webservice-configuration[documentation] of the KnowledgeFinder example project.
+
+=== Maven
 
 * Command line:
 +
@@ -106,16 +100,14 @@ If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g. to `-
 `${workspace_loc:/knowledgefinder-webapp}`, goal
 `liferay:deploy` to build the webservice project.
 
-== Configure Solr Index
+= Liferay Server for Development
+== Eclipse with Liferay IDE
+=== Install Liferay IDE
 
-This webservice requires a instance of Apache Sol running with
-https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki/Setup[KnowledgeFinder
-II - Solr Index]. The connection information needs to be configured in the webservice.properties in your webservice configuration project. For an example configuration see the https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki/Home#webservice-configuration[documentation] of the KnowledgeFinder example project.
+* optional: needed for having the liferay server option in eclipse
+* search in eclipse marketplace for liferay and install the Liferay IDE
 
-== Start Liferay Server
-
-==== Eclipse with Liferay IDE
-
+=== Setup Server
 . Open the Servers view
 . Create a new server +
 . Select Liferay, Inc. -> Liferay v6.2 CE Server (Tomcat 7)
@@ -124,6 +116,6 @@ II - Solr Index]. The connection information needs to be configured in the webse
 
 NOTE: If you encounter a java.lang.OutOfMemoryError on start up, add the VM argument "-XX:MaxPermSize=256m" to the servers run configuration.
 
-==== Commandline
+== Commandline
 
 To fireup Liferay portal, see https://web.liferay.com/de/quick-start point 3
