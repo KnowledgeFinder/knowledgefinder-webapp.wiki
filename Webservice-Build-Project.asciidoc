@@ -14,18 +14,16 @@ https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki[KnowledgeFind
 
 toc::[]
 
-= Build Project
-
-== Clone
+= Clone
 Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-webapp
 
 NOTE: To build the project, another configuration project is needed, e.g. the https://github.com/KnowledgeFinder/knowledgefinder-config-example[KnowledgeFinder example configuration]. In the following the example configuration project is used to illustrate the set up. 
 A list of configuration projects can be found at
 https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances].
 
-== Build
+= Build
 
-=== Deactivate Portlet (optional)
+== Deactivate Portlet (optional)
 Comment the usage of the module `knowledgefinder-webapp/portlet` (only if you want to run the webservice without the portlet/visualization):
 
 *knowledgefinder-webapp/pom.xml*
@@ -41,7 +39,7 @@ Comment the usage of the module `knowledgefinder-webapp/portlet` (only if you wa
 ...
 ----
 
-=== Configurations
+== Configurations
 
 Set the path to your local liferay installation:
 
@@ -59,13 +57,13 @@ Set the path to your local liferay installation:
 
 NOTE: Instead you can also add -DknowledgefinderII.liferay.dir=/path/to/liferay/installation to your maven goal. This will overwrite the variable set in the properties.
 
-==== Solr
+=== Solr
 
 This webservice requires a instance of Apache Sol running with
 https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki/Setup[KnowledgeFinder
 II - Solr Index]. The connection information needs to be configured in the webservice.properties in your webservice configuration project. For an example configuration see the https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki/Home#webservice-configuration[documentation] of the KnowledgeFinder example project.
 
-=== Maven
+== Maven
 
 * Command line:
 +
@@ -82,7 +80,7 @@ g. to `-Xmx512m`.
 `${workspace_loc:/knowledgefinder-webapp}`, goal
 `clean install` to build the webservice project.
 
-==== Add auto deploy
+=== Add auto deploy
 
 run the maven-liferay plugin
 
