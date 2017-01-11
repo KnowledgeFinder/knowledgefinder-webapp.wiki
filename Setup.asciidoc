@@ -60,6 +60,17 @@ The compiled knowledgefinder .war files need to be copied to the liferays deploy
 NOTE: On a server for the autodeploy to work, the owner and the group of the `.war` files need to
 be the same as ones running liferay
 
+== Add Portlet to Website
+
+See http://www.liferaysavvy.com/2014/06/install-portlet-applications-in-liferay.html
+
+NOTE: If the portlet is not loaded properly, try to disable the authentication token: + 
+1.  Go to \{LiferayDirectory} +
+2.  create file `portal-ext.properties` +
+3.  add "auth.token.check.enabled=false" to file and save +
+Security in Liferay Services
+https://www.liferay.com/de/documentation/liferay-portal/6.2/development/-/ai/service-security-layers-liferay-portal-6-2-dev-guide-05-en
+
 == Liferay Configuration
 === Roles
 
