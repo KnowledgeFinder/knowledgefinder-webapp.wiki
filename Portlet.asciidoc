@@ -27,6 +27,6 @@ Documentation
 
 * link:Portlet-User-Documentation[User Documentation]
 * link:Portlet-Developer-Documentation[Developer Documentation]
-* link:Portlet-Administration-Documentation[Administration Documentation]
+* link:Administration-Documentation[Administration Documentation]
 * link:Licenses[Licenses]
 
