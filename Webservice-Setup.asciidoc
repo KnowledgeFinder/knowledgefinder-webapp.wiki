@@ -3,6 +3,20 @@ ifdef::env-github[]
 :warning-caption: :warning: 
 endif::[]
 
+:toc:
+:toclevels: 4
+:toc-placement!:
+
+NOTE: Before starting, please make sure you already set up the general
+KnowledgeFinder requirements:
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[KnowledgeFinder - Prerequisites] +
+Also this webservice requires an instance of Apache Solr running with
+https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki[KnowledgeFinder - Dataimport].
+
+toc::[]
+
+= Install the prerequisites
+
 = Install instructions
 . install liferay +
 e.g. by coping the liferay zip to /opt and unzip it
