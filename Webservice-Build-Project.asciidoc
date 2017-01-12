@@ -8,9 +8,7 @@ endif::[]
 :toc-placement!:
 
 NOTE: Before starting, please make sure you already set up the KnowledgeFinder requirements:
-https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[KnowledgeFinder - Prerequisites] +
-Also this webservice requires an instance of Apache Solr running with
-https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki[KnowledgeFinder - Dataimport].
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[KnowledgeFinder - Prerequisites]
 
 NOTE: To build the project, another configuration project is needed, e.g. the https://github.com/KnowledgeFinder/knowledgefinder-config-example[KnowledgeFinder example configuration]. In the following the example configuration project is used to illustrate the set up. 
 A list of configuration projects can be found at
@@ -19,7 +17,9 @@ https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[Knowledge
 toc::[]
 
 = Clone
-Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-webapp
+Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-webapp.git.
+
+You also need the knowledgefinder-core project: https://github.com/KnowledgeFinder/knowledgefinder-core.git
 
 = Build
 
