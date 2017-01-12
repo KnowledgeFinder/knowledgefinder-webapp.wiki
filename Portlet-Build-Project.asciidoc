@@ -5,56 +5,47 @@ endif::[]
 
 :toc:
 :toclevels: 4
-:tocplacement!:
+:toc-placement!:
+
 NOTE: Before starting, please make sure you already set up the general
 KnowledgeFinder requirements:
 https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[KnowledgeFinder- Prerequisites]
 Also this portlet requires a instance of
 link:Webservice[KnowledgeFinder - Webservice] running on the same machine.
 
+NOTE: To build the project, another configuration project is needed, e.g. the https://github.com/KnowledgeFinder/knowledgefinder-config-example[KnowledgeFinder example configuration]. In the following the example configuration project is used to illustrate the set up. 
+A list of configuration projects can be found at
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances].
+
 toc::[]
 
-[[Frontend-Getstarted-Installtheprerequisites]]
-Install the prerequisites
-~~~~~~~~~~~~~~~~~~~~~~~~~
+= Install the prerequisites
 
+== Spring IDE
 
+Eclipse extension:  http://dist.springsource.com/release/TOOLS/update/e4.3/ (you only need
+to install the components containing the phrase "Spring IDE")
+
+== Node.js
 
 To be able to test the frontend javascript code and compile LESS to CSS, you need to install modules and run commands via node.js and npm.
-This can be done with:
 
-* Eclipse extension: +
-** Spring IDE from
-http://dist.springsource.com/release/TOOLS/update/e4.3/ (you only need
-to install the components containing the phrase "Spring IDE")
-* Standart node.js installation:
-** Download and Install Node.js (https://nodejs.org/en/) or via package
+Download and Install Node.js (https://nodejs.org/en/) or via package
 manager
 
-[[Frontend-Getstarted-InstallNode.jsprojectdependencies:]]
-Install Node.js project dependencies:
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=== Install Node.js project dependencies:
 
 To install all necessary modules needed in this project invoke the command `npm install` on the file `package.json`, located in knowledgefinder-webapp/portlet. The modules used for link:Portlet-Testing[testing] and compiling the link:Portlet-Styling[styles] can be found in the coresponding documentations.
 
-[[Frontend-Getstarted-Checkout,Build,andDeploy]]
-Checkout, Build, and Deploy
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+= Clone
 
-[[Frontend-Getstarted-Checkoutparent-parentprojectifnotalreadydone]]
-==== Checkout
+If not already done clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-webapp.git
 
-If not already done clone the repository at
-https://github.com/KnowledgeFinder/knowledgefinder-webapp[https://github.com/KnowledgeFinder/knowledgefinder-webapp]
+You also need the knowledgefinder-core project: https://github.com/KnowledgeFinder/knowledgefinder-core.git
 
-To build the project another settings configuration project is needed.
-For a list see
-https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder -
-Instances]. Here the https://github.com/KnowledgeFinder/knowledgefinder-config-example[example configuration project] is used.
+= Build
 
-[[Frontend-Getstarted-Buildproject]]
-Build project
-+++++++++++++
+== Activate Portlet
 
 Make sure the the modul portlet is used:
 
@@ -72,23 +63,14 @@ Make sure the the modul portlet is used:
 ...
 ----
 
-otherwise
-see link:Webservice-Get-Started#checkout-build-and-deploy[Webservice - Get Started] to build the portlet together with the webservice.
-
-[[Frontend-Getstarted-Addautodeploy]]
-Add auto deploy
-+++++++++++++++
-
-See link:Webservice-Get-Started#add-auto-deploy[Webservice - Get Started] to build the portlet together with the
-webservice.
-
-[[Frontend-Getstarted-ConfigureWebservice]]
-Configure Webservice
-~~~~~~~~~~~~~~~~~~~~
+== Configurations
 
 This portlet requires a instance of
 link:Webservice[knowledgefinder-webservice] running on the same machine or the server have
 to set headers needed for 
-http://www.w3.org/TR/XMLHttpRequest/ https://www.w3.org/TR/cors/[__Cross-origin resource sharing__]. 
+http://www.w3.org/TR/XMLHttpRequest/ https://www.w3.org/TR/cors/[__Cross-origin resource sharing__]. 
 
 The connection to the webservice is defiend in src/main/resources/server.properties in the configuration project. For further information see the https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki#portlet-configuration[example configuration project].
+
+*Otherwise
+see link:Webservice-Build-Project#build[Webservice - Build Project] to build the portlet together with the webservice.*
