@@ -33,7 +33,7 @@ http://sourceforge.net/projects/lportal/files/Liferay%20Portal/6.2.1%20GA2/lifer
 * Keep watching it until (30-60 seconds on modern computers) you see something like: +
 `INFO: Server startup in NNN ms`
 
-Under Linux it is also possible to create a service to start and stop liferay. See link:Webservice-Administration-Documentation#service-configuration-scripts[Administration Documentation] for details.
+Under Linux it is also possible to create a service to start and stop liferay. See link:Administration-Documentation#service-configuration-scripts[Administration Documentation] for details.
 
 === Eclipse with Liferay IDE (for Development)
 
