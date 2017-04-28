@@ -1,6 +1,10 @@
+== Getting started
+
 * link:Setup[Setup]
 * link:Portlet-Build-Project[Build Project]
 
-* link:Portlet-Styling[Styling]
+== Development
 
+* link:Portlet-Configuration[Configuration]
+* link:Portlet-Styling[Styling]
 * link:Portlet-Testing[Testing]
