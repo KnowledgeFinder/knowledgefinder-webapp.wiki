@@ -8,11 +8,6 @@ toc::[]
 
 See link:Setup[Setup]
 
-= Configuration
-
-* link:Webservice-Configuration[Webservice Configuration]
-* link:Portlet-Configuration[Portlet Configuration]
-
 = Service Configuration Scripts
 == Example for init.d
 
