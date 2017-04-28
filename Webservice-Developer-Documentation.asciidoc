@@ -1,10 +1,10 @@
-:ifdef: env-github
-:note-caption: :information_source: 
-:warning-caption: :warning: 
-endif::[]
-
+== Getting started
 
 * link:Setup[Setup]
 * link:Webservice-Build-Project[Build Project]
+
+== Development
+
+* link:Webservice-Configuration[Configuration]
 * link:Webservice-Implementing[Implementation]
 * link:Webservice-Testing[Testing]
