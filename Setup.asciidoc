@@ -76,7 +76,8 @@ https://www.liferay.com/de/documentation/liferay-portal/6.2/development/-/ai/ser
 == Liferay Configuration
 === Roles
 
-Configure Liferay to use the same roles as the plugins:
+Configure Liferay to use the same roles as the plugins:#
+
 * login
 * go to Admin --> Control Panel --> Roles
 * add Regular Role
