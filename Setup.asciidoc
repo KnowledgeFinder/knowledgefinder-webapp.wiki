@@ -19,16 +19,16 @@ toc::[]
 == Liferay v6.2 CE Server (Tomcat 7)
 
 * Download and unzip
-http://sourceforge.net/projects/lportal/files/Liferay%20Portal/6.2.1%20GA2/liferay-portal-tomcat-6.2-ce-ga2-20140319114139101.zip/download[Liferay Tomcat Bundle 6.2.1 GA2] to an appropriate folder in your filesystem.
+https://sourceforge.net/projects/lportal/files/Liferay%20Portal/6.2.5%20GA6/liferay-portal-tomcat-6.2-ce-ga6-20160112152609836.zip/download[Liferay Tomcat Bundle 6.2.5 GA6] to an appropriate folder in your filesystem.
 * Create deploy folder in liferay installation +
-`{installation_folder}/liferay-portal-6.2-ce-ga2/deploy`
+`{installation_folder}/liferay-portal-6.2-ce-ga6/deploy`
 
 = Prepare Liferay
 == Startup Liferay
 
 === Commandline
 
-* Navigate to: {installation_folder}/liferay-portal-6.2-ce-ga2/tomcat-7.0.42/bin
+* Navigate to: {installation_folder}/liferay-portal-6.2-ce-ga6/tomcat-7.0.46/bin
 * Execute startup.bat (on windows) or startup.sh (on Unix/lLinux/Mac OS X).
 * Keep watching it until (30-60 seconds on modern computers) you see something like: +
 `INFO: Server startup in NNN ms`
