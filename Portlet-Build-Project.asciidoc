@@ -41,8 +41,6 @@ To install all necessary modules needed in this project invoke the command `npm
 
 If not already done clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-webapp.git
 
-You also need the knowledgefinder-core project: https://github.com/KnowledgeFinder/knowledgefinder-core.git
-
 = Build
 
 == Activate Portlet
@@ -57,7 +55,7 @@ Make sure the the modul portlet is used:
 <modules>
     ...
     <module>portlet</module>
-    <module>${knowledgefinderII.path.prefix}knowledgefinder-config-${knowledgefinderII.instance.name}/portlet-config</module>
+    <module>${knowledgefinder.path.prefix}knowledgefinder-config-${knowledgefinder.instance.name}/portlet-config</module>
 </modules>
 </modules>
 ...

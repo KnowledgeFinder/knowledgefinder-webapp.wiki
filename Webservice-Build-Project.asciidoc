@@ -19,8 +19,6 @@ toc::[]
 = Clone
 Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-webapp.git.
 
-You also need the knowledgefinder-core project: https://github.com/KnowledgeFinder/knowledgefinder-core.git
-
 = Build
 
 == Deactivate Portlet (optional)
@@ -34,34 +32,39 @@ Comment the usage of the module `knowledgefinder-webapp/portlet` (only if you wa
 <modules>
     ...
     <!--<module>portlet</module>
-    <module>${knowledgefinderII.path.prefix}knowledgefinder-config-${knowledgefinderII.instance.name}/portlet-config</module>-->
+    <module>${knowledgefinder.path.prefix}knowledgefinder-config-${knowledgefinder.instance.name}/portlet-config</module>-->
 </modules>
 ...
 ----
 
 == Configurations
 
-Set the path to your local liferay installation:
+Set the path to your local liferay installation and your knowledgefinder instance name:
 
-*knowledgefinder-core/pom.xml*
+*knowledgefinder-webapp/pom.xml*
 
 [source,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 ...
 <properties>
-    <knowledgefinderII.liferay.dir>/path/to/liferay/installation</knowledgefinderII.liferay.dir>
+    <knowledgefinder.instance.name>example</knowledgefinder.instance.name>
+	<knowledgefinder.liferay.dir>/path/to/liferay/installation</knowledgefinder.liferay.dir>
     ...
 </properties>
 ...
 ----
 
-NOTE: Instead you can also add -DknowledgefinderII.liferay.dir=/path/to/liferay/installation to your maven goal. This will overwrite the variable set in the properties.
+NOTE: Instead you can also add -Dknowledgefinder.liferay.dir=/path/to/liferay/installation and 
+-Dknowledgefinder.instance.name={configuration project} to your maven goal. This will overwrite the 
+variable set in the properties.
 
 === Solr
 
-This webservice requires a instance of Apache Sol running with
-https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki/Setup[KnowledgeFinder
-II - Solr Index]. The connection information needs to be configured in the webservice.properties in your webservice configuration project. For an example configuration see the https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki/Home#webservice-configuration[documentation] of the KnowledgeFinder example project.
+This webservice requires an instance of Apache Solr running. For an example Solr configuration 
+see the solr-config of the https://github.com/KnowledgeFinder/knowledgefinder-config-example[Example Project].
+
+The connection information needs to be configured in the webservice.properties in your webservice configuration project. 
+For an example configuration see the https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki/Home#webservice-configuration[documentation] of the KnowledgeFinder example project.
 
 == Maven
 

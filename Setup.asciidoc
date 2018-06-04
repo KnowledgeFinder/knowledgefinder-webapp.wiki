@@ -60,7 +60,7 @@ The compiled knowledgefinder .war files need to be copied to the liferays deploy
 NOTE: On a server for the autodeploy to work, the owner and the group of the `.war` files need to
 be the same as ones running liferay
 
-NOTE: The naming of the .war files is quite important. Check that they are named KnowledgeFinderWebservice.war and KnowledgeFinderPortlet.war otherwise the Application might not load properly
+NOTE: The naming of the .war files is quite important. Check that they are named KnowledgeFinderWebservice-portlet.war and KnowledgeFinder-portlet.war otherwise the Application might not load properly
 
 == Add Portlet to Website
 
