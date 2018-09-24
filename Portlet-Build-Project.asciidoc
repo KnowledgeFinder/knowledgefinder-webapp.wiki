@@ -49,7 +49,7 @@ You also need the knowledgefinder-core project: https://github.com/KnowledgeFind
 
 Make sure the the modul portlet is used:
 
-*knowledgefinder-webservice/pom.xml*
+*knowledgefinder-webapp/pom.xml*
 
 [source,theme:,Default;,brush:,xml;,gutter:,false]
 ----
@@ -57,7 +57,7 @@ Make sure the the modul portlet is used:
 <modules>
     ...
     <module>portlet</module>
-    <module>${knowledgefinderII.path.prefix}knowledgefinder-config-${knowledgefinderII.instance.name}/portlet-config</module>
+    <module>${knowledgefinder.path.prefix}knowledgefinder-config-${knowledgefinder.instance.name}/portlet-config</module>
 </modules>
 </modules>
 ...
