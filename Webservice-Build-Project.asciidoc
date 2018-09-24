@@ -34,7 +34,7 @@ Comment the usage of the module `knowledgefinder-webapp/portlet` (only if you wa
 <modules>
     ...
     <!--<module>portlet</module>
-    <module>${knowledgefinderII.path.prefix}knowledgefinder-config-${knowledgefinderII.instance.name}/portlet-config</module>-->
+    <module>${knowledgefinder.path.prefix}knowledgefinder-config-${knowledgefinder.instance.name}/portlet-config</module>-->
 </modules>
 ...
 ----
@@ -43,25 +43,24 @@ Comment the usage of the module `knowledgefinder-webapp/portlet` (only if you wa
 
 Set the path to your local liferay installation:
 
-*knowledgefinder-core/pom.xml*
+*knowledgefinder-webapp/pom.xml*
 
 [source,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 ...
 <properties>
-    <knowledgefinderII.liferay.dir>/path/to/liferay/installation</knowledgefinderII.liferay.dir>
+    <knowledgefinder.liferay.dir>/path/to/liferay/installation</knowledgefinder.liferay.dir>
     ...
 </properties>
 ...
 ----
 
-NOTE: Instead you can also add -DknowledgefinderII.liferay.dir=/path/to/liferay/installation to your maven goal. This will overwrite the variable set in the properties.
+NOTE: Instead you can also add -Dknowledgefinder.liferay.dir=/path/to/liferay/installation to your maven goal. This will overwrite the variable set in the properties.
 
 === Solr
 
 This webservice requires a instance of Apache Sol running with
-https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki/Setup[KnowledgeFinder
-II - Solr Index]. The connection information needs to be configured in the webservice.properties in your webservice configuration project. For an example configuration see the https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki/Home#webservice-configuration[documentation] of the KnowledgeFinder example project.
+https://github.com/KnowledgeFinder/knowledgefinder-dataimport/wiki/Setup[KnowledgeFinder - Solr Index]. The connection information needs to be configured in the webservice.properties in your webservice configuration project. For an example configuration see the https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki/Home#webservice-configuration[documentation] of the KnowledgeFinder example project.
 
 == Maven
 
